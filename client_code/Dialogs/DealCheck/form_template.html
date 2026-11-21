@@ -1,0 +1,64 @@
+<div class="ui dlg deal-check">
+  <anvil-component type="Label" name="heading" prop:text="Deal check" prop:role='["dlg-title"]'></anvil-component>
+  <anvil-component type="Label" name="which" prop:role='["fine-print"]'></anvil-component>
+  <div class="ui-seg dc-seg" role="group" aria-label="Who is selling">
+    <button type="button" anvil:name="dealer_on" anvil:on-dom:click="self.seller_click" data-s="dealer">Dealer</button>
+    <button type="button" anvil:name="private_on" anvil:on-dom:click="self.seller_click" data-s="private">Private seller</button>
+  </div>
+
+  <div class="dc-grid">
+    <div class="dc-lines">
+      <h3 class="dc-h" anvil:dom-node="lines_h">The out-the-door price</h3>
+      <p class="dc-help" anvil:dom-node="lines_help">Type every line of the written quote. Ask for it in writing before you visit.</p>
+      <div class="al-grid">
+        <label class="ui-field"><span>Car price</span><anvil-component type="TextBox" name="agreed_box" prop:type="number"></anvil-component></label>
+        <label class="ui-field" anvil:name="doc_field"><span>Doc / dealer fee</span><anvil-component type="TextBox" name="doc_box" prop:type="number"></anvil-component></label>
+        <label class="ui-field" anvil:name="addons_field"><span>Add-ons</span><anvil-component type="TextBox" name="addons_box" prop:type="number"></anvil-component></label>
+        <label class="ui-field" anvil:name="market_field"><span>Market adjustment</span><anvil-component type="TextBox" name="market_box" prop:type="number"></anvil-component></label>
+        <label class="ui-field"><span>Taxes &amp; registration</span><anvil-component type="TextBox" name="taxes_box" prop:type="number"></anvil-component></label>
+        <label class="ui-field"><span>Other fees</span><anvil-component type="TextBox" name="other_box" prop:type="number"></anvil-component></label>
+        <label class="ui-field"><span>Trade-in <em>(taken off)</em></span><anvil-component type="TextBox" name="trade_box" prop:type="number"></anvil-component></label>
+        <label class="ui-field" anvil:name="what_field"><span>Which add-ons <em>(optional)</em></span><anvil-component type="TextBox" name="what_box" prop:placeholder="Nitrogen tyres, paint protection..."></anvil-component></label>
+      </div>
+    </div>
+    <div class="dc-result">
+      <div class="dc-otd">
+        <anvil-component type="Label" name="otd" prop:role='["dc-big"]'></anvil-component>
+        <span class="dc-cap">out the door</span>
+        <anvil-component type="Label" name="vs_fair" prop:role='["fine-print"]'></anvil-component>
+      </div>
+      <anvil-component type="Label" name="good" prop:role='["msg-note", "dc-list"]'></anvil-component>
+      <anvil-component type="Label" name="warn" prop:role='["msg-error", "dc-list"]'></anvil-component>
+    </div>
+  </div>
+
+  <h3 class="dc-h">Red flags</h3>
+  <p class="dc-help">Tick anything that happened. Each one is a common sign of a scam or a car with a hidden past.</p>
+  <div class="dc-flags">
+    <anvil-component type="CheckBox" name="f_deposit" prop:text="Asks for a deposit before I've seen the car"></anvil-component>
+    <anvil-component type="CheckBox" name="f_no_meet" prop:text="Won't talk on the phone or meet at a home or a dealer"></anvil-component>
+    <anvil-component type="CheckBox" name="f_title" prop:text="The title isn't in the seller's name, or there's a loan on it"></anvil-component>
+    <anvil-component type="CheckBox" name="f_vin" prop:text="The VIN on the car, the title and the ad don't all match"></anvil-component>
+    <anvil-component type="CheckBox" name="f_rush" prop:text="Pushes me to decide today (other buyers lined up)"></anvil-component>
+    <anvil-component type="CheckBox" name="f_payment" prop:text="Wants gift cards, crypto, a wire or a payment app"></anvil-component>
+    <anvil-component type="CheckBox" name="f_no_inspect" prop:text="Says no to an independent inspection"></anvil-component>
+    <anvil-component type="CheckBox" name="f_history" prop:text="History report shows salvage, flood, or a title moved between states"></anvil-component>
+  </div>
+
+  <h3 class="dc-h">Your message to the seller</h3>
+  <p class="dc-help">Written from your numbers. Change anything, then copy it into the chat or email.</p>
+  <anvil-component type="TextArea" name="msg_box" prop:height="130"></anvil-component>
+  <div class="ui-row">
+    <anvil-component type="Button" name="copy_button" prop:text="Copy message" prop:role='["btn", "btn-sm", "ic-copy"]'></anvil-component>
+    <anvil-component type="Button" name="redo_button" prop:text="Write it again from the numbers" prop:role='["btn", "btn-ghost", "btn-sm", "ic-refresh"]'></anvil-component>
+  </div>
+
+  <anvil-component type="Label" name="message" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+  <div class="ui-row between dc-foot">
+    <anvil-component type="Button" name="clear_button" prop:text="Clear deal check" prop:role='["btn", "btn-ghost", "btn-sm", "ic-trash"]'></anvil-component>
+    <div class="ui-row">
+      <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="save_button" prop:text="Save deal check" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
+    </div>
+  </div>
+</div>

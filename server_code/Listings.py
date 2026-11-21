@@ -19,6 +19,8 @@ CURRENCIES = ["USD", "CAD", "EUR", "GBP", "AUD"]
 YEAR_RATE = 0.88   # value kept per year of age
 KM_RATE = 0.03     # value lost per 10,000 km
 MAX_LISTINGS = 500
+DEAL_MONEY = ["agreed", "doc_fee", "addons", "market_adj", "taxes", "other", "trade_in"]
+DEAL_FLAGS = ["deposit", "no_meet", "title", "vin", "rush", "payment", "no_inspect", "history"]
 
 
 def host(url):
@@ -72,6 +74,33 @@ def score(rows):
     return out
 
 
+def deal_of(r):
+    """The listing's deal check, or None. Safe before the user accepts the schema change (no `deal` column yet)."""
+    try:
+        d = r["deal"]
+    except Exception:
+        return None
+    return dict(d) if isinstance(d, dict) else None
+
+
+def clean_deal(data):
+    """(deal dict, None) or (None, error) from what the Deal check dialog sent."""
+    if not isinstance(data, dict):
+        return None, "That deal didn't make sense."
+    out: dict = {"seller": "private" if data.get("seller") == "private" else "dealer"}
+    names = {"agreed": "The price", "doc_fee": "Doc fee", "addons": "Add-ons", "market_adj": "Market adjustment",
+             "taxes": "Taxes and registration", "other": "Other fees", "trade_in": "Trade-in"}
+    for k in DEAL_MONEY:
+        v, err = _num(data.get(k), 0, 10 ** 8, names[k])
+        if err:
+            return None, err
+        out[k] = v
+    out["addons_what"] = C.text(data.get("addons_what"), 200)
+    out["flags"] = [f for f in DEAL_FLAGS if f in (data.get("flags") or [])]
+    out["updated"] = C.iso(C.now())
+    return out, None
+
+
 def _out(r, scores):
     car = r["car"]
     return {"id": r.get_id(), "url": r["url"], "host": host(r["url"]), "title": r["title"] or host(r["url"]),
@@ -80,7 +109,7 @@ def _out(r, scores):
             "status": r["status"] or "Watching", "created": C.iso(r["created"]),
             "car_id": car.get_id() if car is not None else None,
             "car_name": "%s %s" % (car["make"], car["model"]) if car is not None else "",
-            "score": scores.get(r.get_id())}
+            "score": scores.get(r.get_id()), "deal": deal_of(r)}
 
 
 def stats_by_car(me):
@@ -157,6 +186,26 @@ def save_listing(data):
         row.update(**values)
     rows = list(app_tables.listings.search(user=me))
     return C.ok(listing=_out(row, score(rows)))
+
+
+@anvil.server.callable(require_user=True)
+def save_deal(listing_id, data):
+    """Save (data = dict) or clear (data = None) the Deal check of one of the member's listings."""
+    me = C.require_user()
+    row = C.row_by_id(app_tables.listings, listing_id)
+    if row is None or row["user"] != me:
+        return C.fail("That listing isn't yours or no longer exists.")
+    deal = None
+    if data is not None:
+        deal, err = clean_deal(data)
+        if err:
+            return C.fail(err)
+    try:
+        row["deal"] = deal
+    except Exception:
+        return C.fail("Deal checks can't be saved yet: the app's database needs a quick update first. Please try again later.")
+    row["updated"] = C.now()
+    return C.ok(deal=deal)
 
 
 @anvil.server.callable(require_user=True)

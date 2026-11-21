@@ -50,6 +50,8 @@ class Car(CarTemplate):
             self.brand_site.url = b["website"]
             self.brand_site.visible = bool(b["website"])
             state.set_attr(self.brand_site, "rel", "noopener")
+        self.cost_card.set_car(s)
+        self.safety_card.set_car(car)
         self._draw()
         self._draw_pick()
 
@@ -74,6 +76,7 @@ class Car(CarTemplate):
     def units_click(self, event):
         fmt.set_units(str(event.currentTarget.getAttribute("data-u")))
         self._draw()
+        self.cost_card.refresh()
 
     def _draw_pick(self):
         on = self.car_id in picks.ids()

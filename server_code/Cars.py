@@ -12,7 +12,7 @@ from anvil.tables import app_tables
 from . import common as C
 from . import DemoData, Seed
 
-SUMMARY = ["price", "hp", "body", "fuel", "drive", "l100", "ev_range", "seats", "cargo", "zero100"]
+SUMMARY = ["price", "hp", "body", "fuel", "drive", "l100", "ev_range", "seats", "cargo", "zero100", "battery", "tier"]
 
 
 def fields():

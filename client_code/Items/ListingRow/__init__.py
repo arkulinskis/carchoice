@@ -31,6 +31,8 @@ class ListingRow(ListingRowTemplate):
             self.verdict.visible = False
             self.score_note.text = ("Add a price and year to compare" if not (it.get("price") and it.get("year"))
                                     else ("Pick the car to compare" if not it.get("car_id") else "Save another listing of this model to compare"))
+        self.too_good.visible = bool(sc and sc.get("ratio") and sc["ratio"] <= 0.75)
+        self._draw_deal()
         self.row.classes["is-out"] = it["status"] in ("Not for me",)
         self.row.classes["is-bought"] = it["status"] == "Bought"
         self.status_dd.items = it.get("statuses") or [it["status"]]
@@ -38,6 +40,35 @@ class ListingRow(ListingRowTemplate):
         state.set_control_attr(self.status_dd, "aria-label", "Status of %s" % it["title"])
         state.set_control_attr(self.edit_button, "aria-label", "Edit %s" % it["title"])
         state.set_control_attr(self.delete_button, "aria-label", "Delete %s" % it["title"])
+
+    def _draw_deal(self):
+        d = self.item.get("deal")
+        self.deal_line.visible = bool(d)
+        self.deal_button.text = "Deal check" if not d else "Edit deal"
+        state.set_control_attr(self.deal_button, "aria-label", "Deal check for %s" % self.item["title"])
+        if not d:
+            return
+        keys = ["agreed", "doc_fee", "addons", "market_adj", "taxes", "other"]
+        otd = sum((d.get(k) or 0) for k in keys) - (d.get("trade_in") or 0)
+        bits = ["Out the door %s" % fmt.money(round(otd), self.item["currency"])] if otd > 0 else []
+        padding = (d.get("addons") or 0) + (d.get("market_adj") or 0)
+        if padding:
+            bits.append("%s add-ons/markup" % fmt.money(round(padding), self.item["currency"]))
+        n = len(d.get("flags") or [])
+        if n:
+            bits.append(state.plural(n, "red flag"))
+        self.deal_line.text = " · ".join(bits) or "Deal check saved"
+        self.deal_line.role = ["fine-print", "ls-deal", "is-bad"] if n else ["fine-print", "ls-deal"]
+
+    @handle("deal_button", "click")
+    def deal_button_click(self, **event_args):
+        from ...Dialogs.DealCheck import DealCheck
+        r = alert(DealCheck(listing=self.item), buttons=[], role="app-dialog", large=True)
+        if r is None:
+            return
+        self.item["deal"] = None if r == "cleared" else r
+        self._draw_deal()
+        state.toast("Deal check cleared." if r == "cleared" else "Deal check saved.", "ok")
 
     @handle("status_dd", "change")
     def status_dd_change(self, **event_args):

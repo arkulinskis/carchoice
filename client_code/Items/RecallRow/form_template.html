@@ -1,0 +1,15 @@
+<div class="rc-wrap">
+  <details class="rc-row">
+    <summary class="rc-sum">
+      <span class="rc-date" anvil:dom-node="date"></span>
+      <span class="rc-comp" anvil:dom-node="comp"></span>
+      <span class="rc-park" anvil:dom-node="park">Park outside until fixed</span>
+    </summary>
+    <div class="rc-body">
+      <anvil-component type="Label" name="summary" prop:role='["rc-text"]' bind:text="self.item['summary']"></anvil-component>
+      <anvil-component type="Label" name="consequence" prop:role='["rc-text"]'></anvil-component>
+      <anvil-component type="Label" name="remedy" prop:role='["rc-text"]'></anvil-component>
+      <anvil-component type="Label" name="campaign" prop:role='["fine-print"]'></anvil-component>
+    </div>
+  </details>
+</div>

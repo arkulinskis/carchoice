@@ -12,9 +12,12 @@
     <div class="ls-score">
       <anvil-component type="Label" name="verdict" prop:role='["badge"]'></anvil-component>
       <anvil-component type="Label" name="score_note" prop:role='["fine-print"]'></anvil-component>
+      <anvil-component type="Label" name="too_good" prop:text="Too good to be true?" prop:role='["badge", "badge-bad"]' prop:visible="false"></anvil-component>
+      <anvil-component type="Label" name="deal_line" prop:role='["fine-print", "ls-deal"]'></anvil-component>
     </div>
     <div class="ls-act">
       <anvil-component type="DropDown" name="status_dd" prop:role='["ls-status"]'></anvil-component>
+      <anvil-component type="Button" name="deal_button" prop:text="Deal check" prop:role='["btn", "btn-sm", "ic-scale"]'></anvil-component>
       <anvil-component type="Button" name="edit_button" prop:text="Edit" prop:role='["btn", "btn-icon", "btn-sm", "ic-edit"]'></anvil-component>
       <anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-icon", "btn-sm", "ic-trash"]'></anvil-component>
     </div>

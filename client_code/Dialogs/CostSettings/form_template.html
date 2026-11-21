@@ -1,0 +1,43 @@
+<div class="ui dlg cost-settings">
+  <anvil-component type="Label" name="heading" prop:text="Your cost assumptions" prop:role='["dlg-title"]'></anvil-component>
+  <p class="muted small">CarChoice works out what a car costs to own with these numbers. Use your own: your fuel price, your insurance quote, your loan offer. They stay in this browser and apply to every car.</p>
+  <div class="ui-seg cs-seg" role="group" aria-label="New or used">
+    <button type="button" anvil:name="new_on" anvil:on-dom:click="self.cond_click" data-c="new">Buying new</button>
+    <button type="button" anvil:name="used_on" anvil:on-dom:click="self.cond_click" data-c="used">Buying used</button>
+  </div>
+  <div class="al-grid">
+    <label class="ui-field"><span>Years you'll keep it</span>
+      <anvil-component type="DropDown" name="years_dd"></anvil-component>
+    </label>
+    <label class="ui-field"><span anvil:dom-node="dist_cap">Kilometres a year</span>
+      <anvil-component type="TextBox" name="distance_box" prop:type="number"></anvil-component>
+    </label>
+    <label class="ui-field"><span anvil:dom-node="fuel_cap">Fuel price per litre</span>
+      <anvil-component type="TextBox" name="fuel_box" prop:type="number"></anvil-component>
+    </label>
+    <label class="ui-field"><span>Electricity per kWh</span>
+      <anvil-component type="TextBox" name="power_box" prop:type="number"></anvil-component>
+    </label>
+    <label class="ui-field"><span>Insurance a year</span>
+      <anvil-component type="TextBox" name="insurance_box" prop:type="number"></anvil-component>
+    </label>
+    <label class="ui-field"><span>Down payment <em>(% of price)</em></span>
+      <anvil-component type="TextBox" name="down_box" prop:type="number"></anvil-component>
+    </label>
+    <label class="ui-field"><span>Loan rate <em>(% a year)</em></span>
+      <anvil-component type="TextBox" name="rate_box" prop:type="number"></anvil-component>
+    </label>
+    <label class="ui-field"><span>Loan length</span>
+      <anvil-component type="DropDown" name="term_dd"></anvil-component>
+    </label>
+  </div>
+  <p class="fine small muted">Amounts are in the same currency as the car's price. Paying cash? Set the down payment to 100. Value lost uses 20% in the first year for a new car, then 12% a year; maintenance rises 8% a year with the car's age.</p>
+  <anvil-component type="Label" name="message" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+  <div class="ui-row between">
+    <anvil-component type="Button" name="reset_button" prop:text="Back to defaults" prop:role='["btn", "btn-ghost", "btn-sm"]'></anvil-component>
+    <div class="ui-row">
+      <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="save_button" prop:text="Use these" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
+    </div>
+  </div>
+</div>

@@ -138,6 +138,16 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 - **Starter data is approximate** and must stay labelled so (car page source line, footer, landing, Terms). Don't present it as
   official. Real sources to import next: EPA fueleconomy.gov vehicles.csv, NRCan fuel consumption ratings, EEA CO2 data
   (all free, need a column map), then books the user obtains.
+- **Cost to own** (2026-11-20): `client_code/cost.py` (pure maths, assumptions in localStorage `cost` as a JSON string via
+  state.store, defaults per units), `Components/CostCard` (car page, `set_car(specs)`, `refresh()` after a units switch),
+  `Dialogs/CostSettings`, and `Compare._cost_rows`. Needs `battery` + `tier` in `Cars.SUMMARY`.
+- **Recalls & complaints** (2026-11-20): `server_code/Safety.py` `car_safety(car_id, year)` (public, 40 fresh look-ups an hour
+  per session) -> api.nhtsa.gov models list (name match), recallsByVehicle (400 = nothing on record), complaintsByVehicle;
+  cached 7 days in table `nhtsa_cache` (works without it). NHTSA recall dates are DAY/month/year. `Components/SafetyCard`
+  loads on show with call_s; default year = this year - 2. Items `SafetyTop`, `RecallRow` (a `<details>`).
+- **Deal check** (2026-11-20): `Dialogs/DealCheck` from `Items/ListingRow`; `Listings.save_deal(listing_id, data|None)`
+  (owner only, `clean_deal` whitelists money lines + `DEAL_FLAGS`); stored in optional column `listings.deal`
+  (simpleObject) read with `deal_of(r)` so the live app works before the schema is accepted.
 - Prepsto code r2dn2m7. (An empty duplicate link 2cq5vnv was created by accident on 2026-11-07: safe to delete in Prepsto.)
 
 ## Recipes

@@ -1110,3 +1110,72 @@ a.anvil-role-so-link { font-size: .875rem; overflow-wrap: anywhere; }
   .mt-head, .st-head { flex-wrap: wrap; }
 }
 @media (max-width: 560px) { .dt-opts { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- car page: cost to own + recalls & complaints (2026-11-20) */
+.cr-insights { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-bottom: 28px; align-items: start; }
+.cc-card { background: var(--c-surface); border: 1px solid var(--c-line); border-top: 3px solid var(--c-ink); border-radius: var(--radius); padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.cc-head, .sf-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 16px; flex-wrap: wrap; }
+.cc-title, .sf-title { font: 700 1.2rem/1.2 var(--font-display); color: var(--c-ink); margin: 0; }
+.anvil-role-cc-assume { margin-top: 4px; max-width: 60ch; }
+.cc-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 20px; align-items: end; }
+.cc-total { text-align: right; display: grid; gap: 2px; justify-items: end; }
+.anvil-role-cc-big { font: 800 2.2rem/1 var(--font-display); font-variant-numeric: lining-nums proportional-nums; color: var(--c-ink); }
+.anvil-role-cc-month { font-weight: 700; color: var(--c-accent-ink); }
+.cc-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--c-surface-2); gap: 2px; }
+.cc-seg { display: block; flex: 0 1 0; min-width: 0; transition: flex-grow var(--dur-base) var(--ease-out); }
+.cc-card .s1 { background: var(--c-ink); } .cc-card .s2 { background: var(--c-accent); } .cc-card .s3 { background: var(--c-brand); } .cc-card .s4 { background: var(--c-good); } .cc-card .s5 { background: var(--c-muted); }
+.cc-list { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 20px; }
+.cc-li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--c-line); }
+.cc-li dt { display: flex; align-items: center; gap: 8px; color: var(--c-muted); font-size: .9375rem; }
+.cc-li dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cc-key { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.cc-empty { padding: 16px; }
+.cc-empty p { margin: 0; }
+
+.sf-card { gap: 12px; }
+.sf-year { min-width: 120px; }
+.ui .sf-year select, .sf-year .anvil-dropdown { min-height: 38px; padding: 6px 8px; font-size: .9rem; }
+.sf-intro { margin: 0; color: var(--c-muted); font-size: .875rem; line-height: 1.45; }
+.sf-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sf-fig { border: 1px solid var(--c-line); border-radius: var(--radius-sm); padding: 10px 12px; display: grid; gap: 2px; }
+.anvil-role-sf-num { font: 800 1.8rem/1 var(--font-display); font-variant-numeric: lining-nums proportional-nums; color: var(--c-ink); }
+.sf-cap { color: var(--c-muted); font-size: .875rem; }
+.sf-sub { font: 700 .95rem/1.2 var(--font-display); color: var(--c-ink); margin: 4px 0 6px; }
+.anvil-role-sf-top-list > div { display: grid; gap: 6px; }
+.st-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(60px, 1fr) 44px; gap: 10px; align-items: center; font-size: .9rem; }
+.anvil-role-st-name { overflow-wrap: anywhere; }
+.st-bar { height: 6px; background: var(--c-surface-2); border-radius: 3px; overflow: hidden; }
+.st-bar i { display: block; height: 100%; background: var(--c-accent); border-radius: 3px; }
+.anvil-role-st-n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.anvil-role-sf-recall-list > div { display: grid; border-top: 1px solid var(--c-line); }
+.rc-row { border-bottom: 1px solid var(--c-line); }
+.rc-sum { display: flex; gap: 6px 12px; align-items: baseline; flex-wrap: wrap; padding: 9px 0; cursor: pointer; list-style-position: inside; }
+.rc-sum:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 2px; border-radius: 2px; }
+.rc-date { color: var(--c-muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.rc-comp { font-weight: 600; }
+.rc-park { font: 600 .75rem/1.3 var(--font-body); padding: 3px 8px; border-radius: 4px; background: var(--c-bad-soft); color: var(--c-bad); }
+.rc-body { display: grid; gap: 6px; padding: 0 0 12px; }
+.anvil-role-rc-text { font-size: .9rem; line-height: 1.5; }
+@media (max-width: 1000px) { .cr-insights { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .cc-body { grid-template-columns: minmax(0, 1fr); }
+  .cc-total { text-align: left; justify-items: start; }
+}
+
+/* ---- deal check (saved listings) */
+.ls-act { flex-wrap: wrap; }
+.anvil-role-ls-deal { font-weight: 600; color: var(--c-ink); }
+.anvil-role-ls-deal.anvil-role-is-bad { color: var(--c-bad); }
+.deal-check .dc-seg { margin: 6px 0 4px; }
+.dc-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px 20px; align-items: start; }
+.dc-h { font: 700 1.05rem/1.25 var(--font-display); color: var(--c-ink); margin: 16px 0 2px; }
+.dc-help { margin: 0 0 6px; color: var(--c-muted); font-size: .875rem; }
+.dc-result { display: grid; gap: 10px; margin-top: 16px; }
+.dc-otd { border: 1px solid var(--c-line); border-top: 3px solid var(--c-ink); border-radius: var(--radius-sm); padding: 12px 14px; display: grid; gap: 2px; }
+.anvil-role-dc-big { font: 800 2rem/1 var(--font-display); font-variant-numeric: lining-nums proportional-nums; color: var(--c-ink); }
+.dc-cap { color: var(--c-muted); font-size: .875rem; }
+.anvil-role-dc-list { white-space: pre-line; line-height: 1.5; }
+.dc-flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
+.deal-check textarea { width: 100%; }
+.dc-foot { margin-top: 16px; }
+@media (max-width: 640px) { .dc-grid, .dc-flags { grid-template-columns: minmax(0, 1fr); } }

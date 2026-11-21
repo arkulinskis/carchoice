@@ -1,0 +1,34 @@
+---
+custom_component: true
+---
+<div class="sf-wrap">
+  <section class="ex-card sf-card" aria-labelledby="sf-title">
+    <div class="sf-head">
+      <h2 class="sf-title" id="sf-title">Recalls &amp; complaints</h2>
+      <label class="ui-field sf-year"><span>Model year</span>
+        <anvil-component type="DropDown" name="year_dd"></anvil-component>
+      </label>
+    </div>
+    <p class="sf-intro">From NHTSA, the US road-safety regulator: every safety recall, and the complaints owners filed. Free public data, US models.</p>
+    <anvil-component type="Label" name="status" prop:role='["fine-print", "sf-status"]'></anvil-component>
+    <div class="sf-figs" anvil:name="figs">
+      <div class="sf-fig"><anvil-component type="Label" name="n_recalls" prop:role='["sf-num"]'></anvil-component><span class="sf-cap">recalls</span></div>
+      <div class="sf-fig"><anvil-component type="Label" name="n_complaints" prop:role='["sf-num"]'></anvil-component><span class="sf-cap">owner complaints</span></div>
+    </div>
+    <anvil-component type="Label" name="serious" prop:role='["fine-print"]'></anvil-component>
+    <div class="sf-top" anvil:name="top_box">
+      <h3 class="sf-sub">Most complained about</h3>
+      <anvil-component type="RepeatingPanel" name="top_panel" prop:item_template="CarChoice.Items.SafetyTop" prop:role='["sf-top-list"]'></anvil-component>
+    </div>
+    <div class="sf-recalls" anvil:name="recall_box">
+      <h3 class="sf-sub">Recalls</h3>
+      <anvil-component type="RepeatingPanel" name="recall_panel" prop:item_template="CarChoice.Items.RecallRow" prop:role='["sf-recall-list"]'></anvil-component>
+      <anvil-component type="Button" name="more_button" prop:text="Show all recalls" prop:role='["btn", "btn-ghost", "btn-sm", "ic-down"]'></anvil-component>
+    </div>
+    <anvil-component type="Label" name="caveat" prop:role='["fine-print"]' prop:text="Complaint counts grow with how many cars were sold and say nothing about how serious each problem was: compare models of similar popularity. A recall is fixed free at a dealer."></anvil-component>
+    <div class="ui-row">
+      <anvil-component type="Button" name="retry_button" prop:text="Try again" prop:role='["btn", "btn-sm", "ic-refresh"]' prop:visible="false"></anvil-component>
+      <anvil-component type="Link" name="nhtsa_link" prop:text="Open on nhtsa.gov" prop:role='["ic-external"]'></anvil-component>
+    </div>
+  </section>
+</div>
