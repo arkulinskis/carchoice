@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import ListingRowTemplate
-from ... import fmt, state
+from ... import fmt, lifetime, state
 
 VERDICT_ROLE = {"Good price": "badge-good", "Fair price": "badge-brand", "Pricey": "badge-warn"}
 
@@ -29,7 +29,8 @@ class ListingRow(ListingRowTemplate):
             self.score_note.text = "%d of %d for this model · fair ≈ %s" % (sc["rank"], sc["of"], fmt.money(sc["fair"], it["currency"]))
         else:
             self.verdict.visible = False
-            self.score_note.text = ("Add a price and year to compare" if not (it.get("price") and it.get("year"))
+            self.score_note.text = ("Price check: part of lifetime access" if not lifetime.unlocked() else
+                                    "Add a price and year to compare" if not (it.get("price") and it.get("year"))
                                     else ("Pick the car to compare" if not it.get("car_id") else "Save another listing of this model to compare"))
         self.too_good.visible = bool(sc and sc.get("ratio") and sc["ratio"] <= 0.75)
         self._draw_deal()
@@ -62,6 +63,8 @@ class ListingRow(ListingRowTemplate):
 
     @handle("deal_button", "click")
     def deal_button_click(self, **event_args):
+        if not self.item.get("deal") and not lifetime.gate("The deal check"):
+            return
         from ...Dialogs.DealCheck import DealCheck
         r = alert(DealCheck(listing=self.item), buttons=[], role="app-dialog", large=True)
         if r is None:

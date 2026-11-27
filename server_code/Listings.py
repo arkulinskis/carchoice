@@ -13,6 +13,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Cars
+from . import Lifetime
 
 STATUSES = ["Watching", "Contacted", "Seen it", "Not for me", "Bought"]
 CURRENCIES = ["USD", "CAD", "EUR", "GBP", "AUD"]
@@ -74,6 +75,11 @@ def score(rows):
     return out
 
 
+def _scores(rows, me):
+    """The price check, part of lifetime access (always there while the gate is off: no Stripe key)."""
+    return score(rows) if Lifetime.unlocked(me) else {}
+
+
 def deal_of(r):
     """The listing's deal check, or None. Safe before the user accepts the schema change (no `deal` column yet)."""
     try:
@@ -114,7 +120,7 @@ def _out(r, scores):
 
 def stats_by_car(me):
     rows = list(app_tables.listings.search(user=me))
-    scores = score(rows)
+    scores = _scores(rows, me)
     out: dict = {}
     for r in rows:
         if r["car"] is None:
@@ -132,7 +138,7 @@ def stats_by_car(me):
 def list_listings(car_id=None):
     me = C.require_user()
     rows = list(app_tables.listings.search(user=me))
-    scores = score(rows)
+    scores = _scores(rows, me)
     items = [_out(r, scores) for r in rows]
     if car_id:
         items = [i for i in items if i["car_id"] == car_id]
@@ -185,7 +191,7 @@ def save_listing(data):
     else:
         row.update(**values)
     rows = list(app_tables.listings.search(user=me))
-    return C.ok(listing=_out(row, score(rows)))
+    return C.ok(listing=_out(row, _scores(rows, me)))
 
 
 @anvil.server.callable(require_user=True)
@@ -197,6 +203,8 @@ def save_deal(listing_id, data):
         return C.fail("That listing isn't yours or no longer exists.")
     deal = None
     if data is not None:
+        if not Lifetime.unlocked(me):
+            return C.fail(Lifetime.LOCKED_MESSAGE)
         deal, err = clean_deal(data)
         if err:
             return C.fail(err)

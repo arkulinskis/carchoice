@@ -72,6 +72,16 @@ Canada, UK, Europe, Baltics and Australia, plus a "before you pay" checklist).
 2024-2026; Europe-only prices converted from euros, ranges WLTP there). The app says so on the car page, landing, footer
 and in the Terms. Official data replaces it through imports.
 
+## Lifetime access ($34)
+
+One payment unlocks the paid features for good. **Off until the App Secret `stripe_secret_key` is set**: until then
+everything stays free and nothing shows a price. Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+- **Free:** the 44-filter car table and compare, your five, marketplace searches and saved listings.
+- **Paid:** the price check on saved listings (Good price / Fair / Pricey, fair price, rank), the deal check (out-the-door price and red flags).
+- Where: server `Listings._scores` (price check left out while locked) and `Listings.save_deal`, client `Items/ListingRow` (`deal_button_click`, the score note); Profile -> Lifetime access (only with the key); Admin -> Lifetime sales ($34).
+  Shared code: `server_code/Lifetime.py`, `client_code/lifetime.py`, `Dialogs/LifetimeOffer`, `Dialogs/LifetimeSales`
+  (same in every app, don't edit here); this app's wording: `server_code/lifetime_config.py`.
+
 ## Setting it up in Anvil (once)
 
 1. Anvil editor: **Create app → Clone from GitHub**, paste `https://github.com/arkulinskis/carchoice`.
