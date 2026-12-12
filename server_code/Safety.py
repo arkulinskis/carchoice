@@ -34,7 +34,7 @@ def _get(path):
 def _cache_table():
     try:
         return app_tables.nhtsa_cache
-    except Exception:
+    except AttributeError:  # cache table not created yet
         return None
 
 
@@ -66,8 +66,8 @@ def _store(key, data):
             t.add_row(key=key, data=data, fetched=C.now())
         else:
             row.update(data=data, fetched=C.now())
-    except Exception:
-        pass
+    except Exception as e:
+        print("nhtsa cache write failed: %r" % (e,))
 
 
 def match_model(model, names):
@@ -125,7 +125,9 @@ def fetch(make, model, year):
         rec = {"results": []}  # NHTSA answers 400 for a model it has no table for: nothing on record
     try:
         com = _get("/complaints/complaintsByVehicle?" + q)
-    except anvil.http.HttpError:
+    except anvil.http.HttpError as e:
+        if getattr(e, "status", 0) not in (400, 404):
+            raise  # a server error is not "no complaints" (and must not be cached as that)
         com = {"results": []}
     recalls = []
     for r in (rec.get("results") or []):
