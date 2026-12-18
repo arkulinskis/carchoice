@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** Filter 268 car models by price, power, range, cargo, seats, towing and features, shortlist five, search the marketplaces and spot the listing that's priced well.
-**Live:** https://carchoice.anvil.app · **Repo:** github.com/arkulinskis/carchoice · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://carchoice.arkvital.com · **Repo:** github.com/arkulinskis/carchoice · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/carchoice/SKILL.md`
 
 ## How to change it

@@ -727,9 +727,9 @@ metadata:
 name: CarChoice
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=3cbdffe60b"></script>
+    <script src="_/theme/legal-kit.js?v=a0d6bf20c6"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/carchoice.json and run seo.py, not here) -->
-    <link rel="canonical" href="https://carchoice.anvil.app/">
+    <link rel="canonical" href="https://carchoice.arkvital.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="keywords" content="car comparison tool, compare car specs, which car should I buy, car finder by specs, used car price check, electric car range comparison, SUV comparison table, car shortlist, car buying research, save car listings">
     <meta name="author" content="Arkvital">
@@ -738,16 +738,16 @@ native_deps:
     <meta property="og:title" content="CarChoice: compare car specs and pick your five">
     <meta property="og:description" content="Filter 268 car models by price, power, range, cargo, seats, towing and features, shortlist five, search the marketplaces and spot the listing that&#x27;s priced well.">
     <meta property="og:locale" content="en_CA">
-    <meta property="og:url" content="https://carchoice.anvil.app/">
-    <meta property="og:image" content="https://carchoice.anvil.app/_/theme/og-image.png">
+    <meta property="og:url" content="https://carchoice.arkvital.com/">
+    <meta property="og:image" content="https://carchoice.arkvital.com/_/theme/og-image.png">
     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="CarChoice: Narrow hundreds of cars down to your five">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CarChoice: compare car specs and pick your five">
     <meta name="twitter:description" content="Filter 268 car models by price, power, range, cargo, seats, towing and features, shortlist five, search the marketplaces and spot the listing that&#x27;s priced well.">
-    <meta name="twitter:image" content="https://carchoice.anvil.app/_/theme/og-image.png">
-    <link rel="alternate" type="text/plain" title="CarChoice for AI assistants" href="https://carchoice.anvil.app/llms.txt">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://carchoice.anvil.app/#app", "name": "CarChoice", "url": "https://carchoice.anvil.app/", "description": "Filter 268 car models by price, power, range, cargo, seats, towing and features, shortlist five, search the marketplaces and spot the listing that's priced well.", "image": "https://carchoice.anvil.app/_/theme/og-image.png", "serviceType": "Narrow hundreds of cars down to your five", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://carchoice.anvil.app/", "name": "Web browser", "availableLanguage": "en"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "audience": {"@type": "Audience", "audienceType": "People researching which car to buy, new or used, who like to compare the numbers before they decide"}}, {"@type": "WebSite", "@id": "https://carchoice.anvil.app/#site", "url": "https://carchoice.anvil.app/", "name": "CarChoice", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
+    <meta name="twitter:image" content="https://carchoice.arkvital.com/_/theme/og-image.png">
+    <link rel="alternate" type="text/plain" title="CarChoice for AI assistants" href="https://carchoice.arkvital.com/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://carchoice.arkvital.com/#app", "name": "CarChoice", "url": "https://carchoice.arkvital.com/", "description": "Filter 268 car models by price, power, range, cargo, seats, towing and features, shortlist five, search the marketplaces and spot the listing that's priced well.", "image": "https://carchoice.arkvital.com/_/theme/og-image.png", "serviceType": "Narrow hundreds of cars down to your five", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://carchoice.arkvital.com/", "name": "Web browser", "availableLanguage": "en"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "audience": {"@type": "Audience", "audienceType": "People researching which car to buy, new or used, who like to compare the numbers before they decide"}}, {"@type": "WebSite", "@id": "https://carchoice.arkvital.com/#site", "url": "https://carchoice.arkvital.com/", "name": "CarChoice", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
     <noscript><div class="seo-noscript">
     <h1>CarChoice: compare car specs and pick your five</h1>
     <p>Filter 268 car models by price, power, range, cargo, seats, towing and features, shortlist five, search the marketplaces and spot the listing that&#x27;s priced well.</p>
@@ -756,7 +756,7 @@ native_deps:
     <p>Who it's for: People researching which car to buy, new or used, who like to compare the numbers before they decide</p>
     <h2>What it does</h2><ul><li>268 car models from 52 brands in one sortable, full-width table</li><li>44 filters with histograms, live counts and yes/no features</li><li>Metric or imperial units, choose your columns, compact rows</li><li>Shortlist five cars and compare them side by side</li><li>Ready-made searches on marketplaces in six regions</li><li>Save listings instead of bookmarks, with a fair-price check</li><li>Saved and shareable searches</li><li>Brand directory with countries, groups and warranties</li><li>Free, and no account needed to explore</li></ul>
     <h2>Questions</h2><h3>Is CarChoice free?</h3><p>Yes. Exploring needs no account; a free account keeps your five, saved searches and saved listings.</p><h3>Does CarChoice sell cars?</h3><p>No. It links to the marketplaces where people sell them, takes no commission and shows no paid listings.</p><h3>How accurate are the specs?</h3><p>They are approximate figures for a typical trim from what manufacturers publish. Check the maker&#x27;s spec sheet for the exact car you buy.</p><h3>How does the price check work?</h3><p>Listings you saved for the same model are put on the same footing for age and mileage and compared with each other, so the well-priced one stands out. It&#x27;s a guide, not a valuation.</p>
-    <p><a href="https://carchoice.anvil.app/about">About CarChoice</a> &middot; <a href="https://carchoice.anvil.app/llms.txt">CarChoice for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. CarChoice needs JavaScript in your browser.</p>
+    <p><a href="https://carchoice.arkvital.com/about">About CarChoice</a> &middot; <a href="https://carchoice.arkvital.com/llms.txt">CarChoice for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. CarChoice needs JavaScript in your browser.</p>
     </div></noscript>
     <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

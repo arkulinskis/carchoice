@@ -67,7 +67,7 @@ SEO = {
   ]
  ],
  "free": True,
- "site": "https://carchoice.anvil.app",
+ "site": "https://carchoice.arkvital.com",
  "updated": "2026-11-16",
  "icon": "icon-512.png",
  "colors": {
