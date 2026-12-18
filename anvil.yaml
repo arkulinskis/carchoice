@@ -720,10 +720,9 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: Filter 268 car models by price, power, range, cargo, seats, towing and features, shortlist five, search the
-    marketplaces and spot the listing that's priced well.
-  logo_img: asset:icon-512.png
-  title: 'CarChoice: compare car specs and pick your five'
+  description: "Filter 268 car models by price, power, range, cargo, seats, towing and features, shortlist five, search the marketplaces and spot the listing that's priced well."
+  logo_img: "asset:icon-512.png"
+  title: "CarChoice: compare car specs and pick your five"
 name: CarChoice
 native_deps:
   head_html: |
