@@ -68,7 +68,101 @@ SEO = {
  ],
  "free": True,
  "site": "https://carchoice.arkvital.com",
- "updated": "2026-12-18",
+ "guides": [
+  {
+   "path": "/how-to-compare-cars",
+   "title": "How to compare cars before you buy: a simple method",
+   "description": "Go from hundreds of cars to one: set your must-haves, compare the numbers that matter, work out the yearly cost and know what to check on a test drive.",
+   "intro": [
+    "Car shopping goes wrong when you compare everything at once. Do it in three passes: remove what can't work, compare five that could, then drive two."
+   ],
+   "sections": [
+    {
+     "h2": "Pass 1: must-haves",
+     "paras": [
+      "Write down no more than five facts your car has to meet: the most you will pay, the number of seats, a length that fits your parking space, cargo space, and the fuel or range you need. Anything that misses one is out, however pretty."
+     ]
+    },
+    {
+     "h2": "Pass 2: the numbers that matter",
+     "paras": [],
+     "table": {
+      "head": [
+       "Figure",
+       "What it tells you",
+       "Careful"
+      ],
+      "rows": [
+       [
+        "Length and width",
+        "Whether it fits your garage",
+        "Check the width with mirrors"
+       ],
+       [
+        "Cargo space",
+        "Everyday usefulness",
+        "Makers may measure it differently"
+       ],
+       [
+        "Fuel use",
+        "Running cost",
+        "Real use is often higher than the official figure"
+       ],
+       [
+        "Electric range",
+        "How often you charge",
+        "Falls in the cold and at motorway speed"
+       ],
+       [
+        "Fast-charging speed",
+        "How long you stop on trips",
+        "A peak figure, not an average"
+       ],
+       [
+        "Warranty",
+        "Risk in the first years",
+        "Battery and body often have separate terms"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Work out a yearly cost",
+     "paras": [
+      "Add up fuel or electricity, insurance, tax, tyres and service, plus the value the car loses each year. That last one is often the largest, and it is missing from every advert. Get an insurance quote before you fall in love."
+     ]
+    },
+    {
+     "h2": "Pass 3: drive two",
+     "paras": [
+      "Drive them on the same day, on your own kind of road. Sit in the back. Fit the child seat. Reverse into a tight space. Try the heating controls while moving. For a used car, ask for the service history and pay an independent mechanic to inspect it."
+     ]
+    },
+    {
+     "h2": "Do the first two passes in one table",
+     "paras": [
+      "CarChoice puts 268 models from 52 brands in one table with 44 filters. Star five and compare them side by side, with the best figure in each row marked, then open ready-made searches on marketplaces in your region. Figures are approximate, so confirm them with the maker. CarChoice sells no cars and takes no commission."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "How many cars should I compare?",
+     "Five on paper and two on the road. More than that and the details blur together."
+    ],
+    [
+     "Is a new or a used car better value?",
+     "Used usually costs less per year because the fastest loss of value is over. New gives you a full warranty and the latest safety features."
+    ]
+   ]
+  }
+ ],
+ "hub": [
+  "Arkvital",
+  "https://arkvital.com/",
+  "Startup ideas still looking for their market, and tools built for one person's own projects."
+ ],
+ "updated": "2026-12-23",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#f4f5f2",
@@ -153,6 +247,8 @@ def llms_txt(o):
     pages = [[g["title"], g["path"]] for g in guides()] + list(s.get("pages") or [])
     if pages:  # more pages worth reading: [title, path]
         out += ["## Pages", ""] + ["- [%s](%s%s)" % (n, o, p) for n, p in pages] + [""]
+    for sec in s.get("hub_sections") or []:
+        out += ["## %s" % sec["name"], ""] + ["- [%s](%s): %s" % (n, u, d) for n, u, d in sec["apps"]] + [""]
     if s.get("same_as"):
         out += ["## %s elsewhere" % s["name"], ""] + ["- %s" % u for u in s["same_as"]] + [""]
     if s.get("keywords"):
@@ -324,9 +420,22 @@ Questions: <a href="mailto:arkvital@outlook.com">arkvital@outlook.com</a>. A sho
        "desc": e(s["description"]), "kw": e(", ".join(s.get("keywords", []))), "o": e(o), "icon": e(s.get("icon", "og-image.png")),
        "ld": _ld(o), "style": _style(), "title": e(s["title"]), "paras": paras, "who": who,
        "dis": ("<p>%s</p>" % e(s["disambiguation"])) if s.get("disambiguation") else "",
-       "guide_block": _guide_list(o) + "\n" if guides() else "",
+       "guide_block": (_guide_list(o) + "\n" if guides() else "") + _apps_list() + _hub_link(),
        "feat_block": ("<h2>What you can do</h2><ul>%s</ul>" % feats) if feats else "",
        "faq_block": ("<h2>Questions</h2>%s" % faq) if faq else ""}
+
+
+def _apps_list():
+    """Hub sites only (from portfolio.json): plain links to every app of the hub, so crawlers find them without JavaScript."""
+    e = html.escape
+    return "".join("<h2>%s</h2><ul>%s</ul>\n" % (e(sec["name"]), "".join(
+        '<li><a href="%s">%s</a>: %s</li>' % (e(u), e(n), e(d)) for n, u, d in sec["apps"])) for sec in SEO.get("hub_sections") or [])
+
+
+def _hub_link():
+    """Apps that belong to a hub (portfolio.json): one plain link back to it."""
+    h, e = SEO.get("hub"), html.escape
+    return '<p>%s is part of <a href="%s">%s</a>: %s</p>\n' % (e(SEO["name"]), e(h[1]), e(h[0]), e(h[2])) if h else ""
 
 
 def _guide_list(o, skip=None):
