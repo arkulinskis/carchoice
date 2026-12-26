@@ -1197,6 +1197,7 @@ a.anvil-role-so-link { font-size: .875rem; overflow-wrap: anywhere; }
 .bw-print-only { display: none; }
 
 /* this week */
+:is(.bw-w, .bw-read, .bw-sign, .bw-line, .bw-watch, .bw-agree, .bw-step, .bw-figure, .bw-cost, .bw-inspect-row, .ls-row) .anvil-label-text { padding-block: 2px; }
 .bw-home { padding-top: clamp(20px, 3vw, 40px); }
 .bw-next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px clamp(24px, 5vw, 72px); align-items: center; }
 .bw-next-stage { margin: 0; min-width: 0; }

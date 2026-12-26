@@ -118,12 +118,13 @@ def read(url, text, cars):
 
     # price: a number with a money sign; one that is clearly something else (a month, a fee, off) doesn't count
     found = []
-    for m in re.finditer(r"(?:(ca\$|c\$|us\$|a\$|\$|€|£|cad|usd|eur|gbp)\s?" + NUM + r")|(?:" + NUM + r"\s?(\$|€|£|cad|usd|eur|gbp|dollars))", low):
+    for m in re.finditer(r"(?:(ca\$|c\$|us\$|a\$|\$|€|£|cad|usd|eur|gbp)[ \u00a0]?" + NUM + r"(?!\s?(?:km|kms|mi|miles)\b))|(?:" + NUM + r"[ \u00a0]?(\$|€|£|cad|usd|eur|gbp|dollars))", low):
         v = _n(m.group(2) or m.group(3))
         around = low[max(0, m.start() - 26):m.start()] + " | " + low[m.end():m.end() + 16]
         if v < 500 or v > 2000000 or re.search(r"/ ?(mo|wk|week|month|sem|mois)|per (month|week)|par (mois|semaine)|a month|biweekly|deposit|depot|fee|frais|save|off\b|rabais|was |repair|worth|valeur|reparation", around):
             continue
-        found.append((v, m, (m.group(1) or m.group(4) or "").strip()))
+        code = re.match(r"[ \u00a0]?(cad|usd|aud|eur|gbp)\b", low[m.end():])   # "$29,500 CAD"
+        found.append((v, m, code.group(1) if code else (m.group(1) or m.group(4) or "").strip()))
     lab = re.search(r"(?:asking|price|prix(?: demande)?)\s*:?\s*(?:ca\$|c\$|us\$|a\$|\$|€|£)?\s?" + NUM, low)
     if lab and 500 <= _n(lab.group(1)) <= 2000000:
         put("price", _n(lab.group(1)), _words(text, lab.start(), lab.end(), 0), "ad")
@@ -131,7 +132,7 @@ def read(url, text, cars):
         put("price", found[0][0], _words(text, found[0][1].start(), found[0][1].end()), "ad")
     prices = sorted({x[0] for x in found})
     sign = next((x[2] for x in found), "")
-    cur = {"ca$": "CAD", "c$": "CAD", "cad": "CAD", "us$": "USD", "usd": "USD", "a$": "AUD", "€": "EUR", "eur": "EUR", "£": "GBP", "gbp": "GBP"}.get(sign)
+    cur = {"ca$": "CAD", "c$": "CAD", "cad": "CAD", "us$": "USD", "usd": "USD", "a$": "AUD", "aud": "AUD", "€": "EUR", "eur": "EUR", "£": "GBP", "gbp": "GBP"}.get(sign)
     h = Listings.host(url) if url else ""
     if cur:
         put("currency", cur, sign.upper(), "ad")

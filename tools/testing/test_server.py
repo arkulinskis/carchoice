@@ -322,6 +322,8 @@ F = {k: v["value"] for k, v in A["fields"].items()}
 assert F["km"] == 84000 and F["price"] == 21995 and F["year"] == 2020 and not any("winter" in q for q in A["questions"]), (F, A["questions"])
 A = ok(call("read_ad", "", "Two cars: 2018 at $12,000 and 2020 at $19,000, call me about them"))
 assert "price" not in A["fields"] and "year" not in A["fields"], "two answers = unclear = empty"
+A = ok(call("read_ad", "", "2021 Toyota RAV4 XLE AWD\n$29,500 CAD\n61,000 km\nPrivate sale"))["fields"]
+assert (A["price"]["value"], A["km"]["value"], A["currency"]["value"]) == (29500, 61000, "CAD"), A
 bad(call("read_ad", "javascript:alert(1)", ""))
 bad(call("read_ad", "", "hi"))
 X = importlib.import_module("app.carmath")
