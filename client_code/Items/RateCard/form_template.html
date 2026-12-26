@@ -1,0 +1,10 @@
+<div class="bw-w">
+<div class="bw-rate" anvil:name="card">
+  <div class="bw-rate-car"><anvil-component type="Label" name="name" prop:role='["bw-title"]'></anvil-component><anvil-component type="Label" name="facts" prop:role='["fine-print"]'></anvil-component></div>
+  <div class="bw-rate-in">
+    <div class="bw-scale" role="group" anvil:name="rate_group"><span>Not for me</span><button type="button" data-n="1" anvil:name="r1" anvil:on-dom:click="self.rate_click">1</button><button type="button" data-n="2" anvil:name="r2" anvil:on-dom:click="self.rate_click">2</button><button type="button" data-n="3" anvil:name="r3" anvil:on-dom:click="self.rate_click">3</button><button type="button" data-n="4" anvil:name="r4" anvil:on-dom:click="self.rate_click">4</button><button type="button" data-n="5" anvil:name="r5" anvil:on-dom:click="self.rate_click">5</button><span>Yes please</span></div>
+    <div class="bw-likes" role="group" aria-label="What you like"><span>I like</span><button type="button" data-k="looks" anvil:name="l1" anvil:on-dom:click="self.like_click">the look</button><button type="button" data-k="space" anvil:name="l2" anvil:on-dom:click="self.like_click">the space</button><button type="button" data-k="price" anvil:name="l3" anvil:on-dom:click="self.like_click">the price</button><button type="button" data-k="drive" anvil:name="l4" anvil:on-dom:click="self.like_click">how it drives</button></div>
+    <div class="bw-rate-more"><anvil-component type="CheckBox" name="no_box" prop:text="Rule this one out"></anvil-component><anvil-component type="TextBox" name="note_box" prop:placeholder="A note for later (they see it once you're both done)"></anvil-component></div>
+  </div>
+</div>
+</div>

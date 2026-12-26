@@ -1,0 +1,21 @@
+<anvil-form layout="CarChoice.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap bw-page">
+      <anvil-component type="Label" name="title" prop:text="What your five cost over five years" prop:role='["bw-h1"]'></anvil-component>
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-tag"></i><h2>Pick a car first</h2>
+        <p>Star up to five cars on Explore. Each one gets a bar here: value lost, fuel, interest, maintenance, tyres, insurance.</p>
+        <a class="ui-btn primary" href="#explore">Open Explore</a>
+      </div>
+      <div anvil:name="body">
+        <div class="bw-assume"><anvil-component type="Label" name="assume"></anvil-component><anvil-component type="Button" name="settings_button" prop:text="Change these" prop:role='["btn", "btn-sm", "ic-sliders"]'></anvil-component></div>
+        <ul class="bw-key" aria-label="Colours in the bars"><li><i class="s1"></i>Value lost</li><li><i class="s2"></i>Fuel or charging</li><li><i class="s3"></i>Interest</li><li><i class="s4"></i>Maintenance</li><li><i class="s6"></i>Tyres</li><li><i class="s5"></i>Insurance</li><li><b></b>Where the total may land</li></ul>
+        <anvil-component type="RepeatingPanel" name="bars_panel" prop:item_template="CarChoice.Items.CostBar" prop:role='["bw-rows"]'></anvil-component>
+        <anvil-component type="Label" name="close" prop:text="The two lowest overlap: from these numbers alone, neither is clearly cheaper." prop:role='["bw-say"]'></anvil-component>
+        <anvil-component type="Label" name="fx_note" prop:role='["fine-print"]'></anvil-component>
+        <details class="bw-how"><summary>How it's worked out</summary>
+          <p>A new car keeps about 80% of its value after the first year (75 to 85% in the range), then 88% a year (85 to 91%). Maintenance starts from an estimate per class of car and rises 8% a year; the range allows 30% either way. Fuel and charging use the table's consumption and your prices, 15% either way. A set of tyres lasts about 60,000 km; its price is a rough estimate per size unless you type a quote. Interest and insurance are your own numbers. Taxes, parking and repairs after an accident aren't in it.</p></details>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

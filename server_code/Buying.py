@@ -54,7 +54,7 @@ def get_home():
         step = "pick"
     elif not live:
         step = "one_more" if len(picks) == 1 else "find"
-    elif focus["sheet"]:
+    elif focus is None or focus["sheet"]:
         step = "agree"
     elif focus["inspected"]:
         step = "offer"

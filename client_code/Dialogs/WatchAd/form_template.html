@@ -1,0 +1,8 @@
+<div class="ui dlg bw-dlg">
+  <anvil-component type="Label" name="heading" prop:text="Is it still there?" prop:role='["dlg-title"]'></anvil-component>
+  <p class="muted small">CarChoice can't look at ads by itself: marketplaces don't allow it. Open the ad, come back, and tap what you saw. Every few days is enough; This week reminds you.</p>
+  <anvil-component type="RepeatingPanel" name="row_panel" prop:item_template="CarChoice.Items.WatchRow"></anvil-component>
+  <h3 class="bw-sub">What happened so far</h3>
+  <anvil-component type="RepeatingPanel" name="history_panel" prop:item_template="CarChoice.Items.AdLine" prop:role='["bw-lines"]'></anvil-component>
+  <div class="ui-row end"><anvil-component type="Button" name="close_button" prop:text="Done" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+</div>

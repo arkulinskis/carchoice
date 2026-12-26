@@ -1,0 +1,30 @@
+<anvil-form layout="CarChoice.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap bw-page">
+      <anvil-component type="Label" name="title" prop:role='["bw-h1"]'></anvil-component>
+      <anvil-component type="Label" name="lead" prop:role='["bw-lead"]'></anvil-component>
+      <div anvil:name="start_box" class="bw-start">
+        <label class="ui-field" anvil:name="name_field"><span>Your name, as they will see it</span><anvil-component type="TextBox" name="name_box" prop:placeholder="Sam"></anvil-component></label>
+        <div class="bw-cta"><anvil-component type="Button" name="start_button" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component></div>
+        <div anvil:name="old_box"><h2>Earlier rounds</h2><anvil-component type="RepeatingPanel" name="old_panel" prop:item_template="CarChoice.Items.RoundRow" prop:role='["bw-lines"]'></anvil-component></div>
+      </div>
+      <a class="ui-btn primary" href="#explore" anvil:name="gone_box">Look at the cars yourself</a>
+      <section class="bw-share" anvil:name="share_box">
+        <h2>Send this link to the other person</h2>
+        <p class="muted small">It works without an account. Whoever has it can rate, so send it to one person only.</p>
+        <div class="bw-share-row"><anvil-component type="TextBox" name="link_box"></anvil-component><anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-primary", "ic-copy"]'></anvil-component></div>
+      </section>
+      <div anvil:name="rate_box">
+        <label class="ui-field bw-myname" anvil:name="my_name_field"><span>Your name <em>(optional)</em></span><anvil-component type="TextBox" name="my_name"></anvil-component></label>
+        <anvil-component type="RepeatingPanel" name="cards_panel" prop:item_template="CarChoice.Items.RateCard" prop:role='["bw-rows"]'></anvil-component>
+        <div class="bw-cta"><anvil-component type="Button" name="finish_button" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><anvil-component type="Label" name="saved" prop:role='["fine-print"]'></anvil-component></div>
+      </div>
+      <div class="bw-cta" anvil:name="wait_box"><anvil-component type="Button" name="look_button" prop:text="Are they done?" prop:role='["btn", "btn-primary", "ic-refresh"]'></anvil-component></div>
+      <div anvil:name="result_box">
+        <p class="bw-agree-key"><i class="a"></i><anvil-component type="Label" name="a_key"></anvil-component><i class="b"></i><anvil-component type="Label" name="b_key"></anvil-component><span class="muted">from 1, not for me, to 5, yes please</span></p>
+        <anvil-component type="RepeatingPanel" name="result_panel" prop:item_template="CarChoice.Items.AgreeRow" prop:role='["bw-rows"]'></anvil-component>
+      </div>
+      <p class="bw-end" anvil:name="end_box"><anvil-component type="Button" name="end_button" prop:text="End this round and delete the answers" prop:role='["textbtn"]'></anvil-component></p>
+    </div>
+  </anvil-block>
+</anvil-form>

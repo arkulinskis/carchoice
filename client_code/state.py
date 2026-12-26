@@ -17,7 +17,7 @@ import anvil.server
 from anvil import Notification
 from anvil.js import window
 
-_state = {"me": None}
+_state: dict = {"me": None, "offline": False}
 
 
 def me():
@@ -26,6 +26,16 @@ def me():
 
 def set_me(value):
     _state["me"] = value or None
+
+
+def set_offline(on=True):
+    """The app started without a connection: only what is kept on this device can open. False once it is back."""
+    _state["offline"] = on
+
+
+def offline():
+    """True while there is no connection (or the app started without one)."""
+    return bool(_state["offline"] or window.navigator.onLine is False)
 
 
 def is_admin():
@@ -58,6 +68,13 @@ def call_quiet(fn, *args):
         return anvil.server.call_s(fn, *args)
     except anvil.server.AppOfflineError:
         return None
+
+
+def copy(text, done="Copied."):
+    """Text to the clipboard. False when the browser won't: then the page shows it to copy by hand."""
+    ok = bool(window.CC.copy(text))
+    toast(done if ok else "Select the text and copy it.", "ok" if ok else None)
+    return ok
 
 
 def set_attr(component, name, value):

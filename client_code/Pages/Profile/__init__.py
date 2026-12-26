@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import ProfileTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 
 class Profile(ProfileTemplate):
@@ -11,6 +11,11 @@ class Profile(ProfileTemplate):
         super().__init__(**properties)
         self._show_me()
         self._show_theme()
+        self.lifetime_link.visible = lifetime.gate_on()
+        self.lifetime_word.text = "The buying kit: yours" if lifetime.unlocked() else "The buying kit: one payment, no subscription"
+
+    def lifetime_click(self, event):
+        lifetime.offer()
 
     def _show_me(self):
         me = state.me()

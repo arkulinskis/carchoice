@@ -1,0 +1,18 @@
+<div class="bw-w">
+<div class="bw-point" anvil:name="row">
+  <div class="bw-point-text">
+    <anvil-component type="Label" name="title" prop:role='["bw-title"]' bind:text="self.item['title']"></anvil-component>
+    <anvil-component type="Label" name="detail" prop:role='["fine-print"]' bind:text="self.item['detail']"></anvil-component>
+    <a class="bw-src" target="_blank" rel="noopener" href="#inspect" anvil:name="source"><anvil-component type="Label" name="src_name"></anvil-component></a>
+  </div>
+  <div class="bw-ticks" role="group" anvil:name="group">
+    <button type="button" class="t-ok" data-s="ok" anvil:name="b_ok" anvil:on-dom:click="self.tick_click">Fine</button><button type="button" class="t-bad" data-s="bad" anvil:name="b_bad" anvil:on-dom:click="self.tick_click">Problem</button><button type="button" class="t-na" data-s="na" anvil:name="b_na" anvil:on-dom:click="self.tick_click">Can't tell</button>
+  </div>
+  <div class="bw-more" anvil:name="more">
+    <label class="ui-field"><span>What you saw</span><anvil-component type="TextBox" name="note_box"></anvil-component></label>
+    <label class="ui-field"><span>Repair, your estimate</span><anvil-component type="TextBox" name="cost_box" prop:placeholder="0"></anvil-component></label>
+    <anvil-component type="Button" name="photo_button" prop:text="Photo" prop:role='["btn", "ic-camera"]'></anvil-component>
+    <anvil-component type="RepeatingPanel" name="photos_panel" prop:item_template="CarChoice.Items.PhotoThumb" prop:role='["bw-thumbs"]'></anvil-component>
+  </div>
+</div>
+</div>

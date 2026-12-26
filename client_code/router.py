@@ -23,11 +23,17 @@ PAGES = {
     "picks": ("user", "Your five"),
     "listings": ("user", "Saved listings"),
     "searches": ("user", "Saved searches"),
+    "home": ("user", "This week"),
+    "paste": (None, "Check an ad"),
+    "cost": (None, "Five-year cost"),
+    "inspect": (None, "Inspection day"),
+    "sheet": ("user", "Your offer"),
+    "couple": (None, "Rate together"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
-NAV = [("explore", "Explore", "sliders"), ("picks", "Your five", "star"), ("listings", "Listings", "link"),
-       ("searches", "Searches", "search")]
+NAV = [("home", "This week", "car"), ("explore", "Explore", "sliders"), ("picks", "Your five", "star"),
+       ("listings", "Listings", "link")]
 APP_NAME = "CarChoice"
 _r: dict = {"after": "", "listening": False}
 
@@ -64,6 +70,24 @@ def _form(name):
     if name == "searches":
         from .Pages.Searches import Searches
         return Searches
+    if name == "home":
+        from .Pages.Home import Home
+        return Home
+    if name == "paste":
+        from .Pages.Paste import Paste
+        return Paste
+    if name == "cost":
+        from .Pages.Cost import Cost
+        return Cost
+    if name == "inspect":
+        from .Pages.Inspect import Inspect
+        return Inspect
+    if name == "sheet":
+        from .Pages.Sheet import Sheet
+        return Sheet
+    if name == "couple":
+        from .Pages.Couple import Couple
+        return Couple
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile
@@ -83,7 +107,7 @@ def href(name, *args):
 
 
 def home_page():
-    return "explore" if state.me() else "landing"
+    return "home" if state.me() else "landing"
 
 
 def show():

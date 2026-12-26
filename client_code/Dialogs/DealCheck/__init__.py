@@ -1,5 +1,4 @@
 from anvil import *
-from anvil.js import window
 
 from ._anvil_designer import DealCheckTemplate
 from ... import fmt, state
@@ -35,10 +34,11 @@ def _round_down(v, step=100):
 class DealCheck(DealCheckTemplate):
     """Deal check for one saved listing: the out-the-door total line by line, what's padding it (add-ons, market
     adjustment, a high doc fee), how it compares with the price check's fair estimate, a red-flag checklist for scams,
-    and a ready-to-send message to the seller. listing = an item from list_listings. Closes with the saved deal
+    and a ready-to-send message to the seller. listing = an item from list_listings;
+    flags = signs already read in the ad (Pages/Paste), ticked to start with. Closes with the saved deal
     (a dict), "cleared", or None."""
 
-    def __init__(self, listing, **properties):
+    def __init__(self, listing, flags=None, **properties):
         super().__init__(**properties)
         self.li = listing
         self.cur = listing.get("currency") or "USD"
@@ -54,7 +54,7 @@ class DealCheck(DealCheckTemplate):
             v = d.get(k)
             if k == "agreed" and v is None:
                 v = listing.get("price")
-            box.text = v if v else None
+            box.text = v if v else ""
             box.placeholder = "0"
             box.add_event_handler("change", self._changed)
         self.what_box.text = d.get("addons_what") or ""
@@ -62,7 +62,7 @@ class DealCheck(DealCheckTemplate):
                       "rush": self.f_rush, "payment": self.f_payment, "no_inspect": self.f_no_inspect,
                       "history": self.f_history}
         for k, cb in self.flags.items():
-            cb.checked = k in (d.get("flags") or [])
+            cb.checked = k in (d.get("flags") or flags or [])
             cb.add_event_handler("change", self._changed)
         self.clear_button.visible = bool(d)
         state.set_control_attr(self.msg_box, "aria-label", "Message to the seller")
@@ -113,7 +113,7 @@ class DealCheck(DealCheckTemplate):
                 good.append("The car price is close to your fair estimate (%s)." % money(fair))
             self.vs_fair.text = "fair car price ≈ %s, from %d of your listings" % (money(fair), of)
         else:
-            self.vs_fair.text = "Save two or more listings of this model with price and year to get a fair estimate."
+            self.vs_fair.text = "Not enough data for a fair price: it needs three listings of this model with price and year."
         if asking and v["agreed"] and v["agreed"] < asking:
             good.append("%s off the asking price." % money(asking - v["agreed"]))
         if v["market_adj"]:
@@ -184,12 +184,8 @@ class DealCheck(DealCheckTemplate):
     @handle("copy_button", "click")
     def copy_button_click(self, **event_args):
         text = self.msg_box.text or ""
-        try:
-            window.navigator.clipboard.writeText(text)
-            state.toast("Message copied.", "ok")
-        except Exception:
+        if not state.copy(text, "Message copied."):
             state.focus(self.msg_box)
-            state.toast("Select the message and copy it.")
 
     @handle("save_button", "click")
     def save_button_click(self, **event_args):

@@ -42,14 +42,15 @@ def _side(row, me):
 
 def _results(row, cars):
     a, b = row["a_ratings"] or {}, row["b_ratings"] or {}
-    out = []
+    out: list = []
     for c in cars:
         x, y = a.get(c["id"]) or {}, b.get(c["id"]) or {}
         sa, sb = x.get("stars") or 0, y.get("stars") or 0
         no = bool(x.get("no")) or bool(y.get("no"))
-        out.append({"id": c["id"], "name": c["name"], "a": sa, "b": sb, "a_no": bool(x.get("no")), "b_no": bool(y.get("no")), "no": no,
+        row_out: dict = {"id": c["id"], "name": c["name"], "a": sa, "b": sb, "a_no": bool(x.get("no")), "b_no": bool(y.get("no")), "no": no,
                     "a_note": x.get("note") or "", "b_note": y.get("note") or "", "gap": abs(sa - sb), "sum": sa + sb, "low": min(sa, sb),
-                    "both": [w for w in WISHES if w in (x.get("likes") or []) and w in (y.get("likes") or [])]})
+                    "both": [w for w in WISHES if w in (x.get("likes") or []) and w in (y.get("likes") or [])]}
+        out.append(row_out)
     # the one nobody rules out and the less keen person likes most
     out.sort(key=lambda r: (r["no"], -r["low"], -r["sum"]))
     return out

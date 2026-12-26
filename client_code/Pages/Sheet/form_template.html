@@ -1,0 +1,56 @@
+<anvil-form layout="CarChoice.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap bw-page bw-sheet">
+      <section class="bw-gate" anvil:name="gate_box">
+        <anvil-component type="Label" name="gate_title" prop:role='["bw-h1"]'></anvil-component>
+        <anvil-component type="Label" name="gate_text" prop:role='["bw-lead"]'></anvil-component>
+        <div class="bw-cta">
+          <anvil-component type="Button" name="free_button" prop:text="Use it for this ad" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+          <anvil-component type="Button" name="buy_button" prop:text="See the buying kit" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+          <a class="ui-btn lg" href="#listings" anvil:name="back_link">Back to Listings</a>
+        </div>
+      </section>
+      <div anvil:name="sheet_box">
+        <header class="bw-sheet-head">
+          <div><p class="bw-print-only">CarChoice negotiation sheet</p><anvil-component type="Label" name="title" prop:role='["bw-h1"]'></anvil-component><anvil-component type="Label" name="facts" prop:role='["bw-say"]'></anvil-component></div>
+          <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "ic-print", "bw-noprint"]'></anvil-component>
+        </header>
+        <anvil-component type="Label" name="stop_box" prop:role='["msg-error"]'></anvil-component>
+        <div class="bw-two">
+          <div class="bw-figure"><span>Open with</span><anvil-component type="Label" name="open_n" prop:role='["bw-huge"]'></anvil-component><anvil-component type="Label" name="open_say" prop:role='["fine-print"]'></anvil-component></div>
+          <div class="bw-figure is-walk"><span>Walk away above</span><anvil-component type="Label" name="walk_n" prop:role='["bw-huge"]'></anvil-component><anvil-component type="Label" name="walk_say" prop:role='["fine-print"]'></anvil-component></div>
+        </div>
+        <div class="bw-split is-even">
+          <section>
+            <h2>Your reasons</h2>
+            <p class="muted small">Each one is something you can show. Say them calmly, once.</p>
+            <anvil-component type="RepeatingPanel" name="why_panel" prop:item_template="CarChoice.Items.AdLine" prop:role='["bw-asks"]'></anvil-component>
+            <anvil-component type="Label" name="no_why" prop:text="Nothing yet that you could show. Inspect the car or save more ads of this model, and the reasons appear here." prop:role='["fine-print"]'></anvil-component>
+            <p class="small bw-noprint" anvil:name="not_inspected"><a href="#inspect" anvil:name="inspect_link">Inspect the car first</a>: what you find there becomes a reason, with your estimate of the repair.</p>
+          </section>
+          <section>
+            <h2>How the numbers are made</h2>
+            <anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="CarChoice.Items.AdLine" prop:role='["bw-lines"]'></anvil-component>
+            <anvil-component type="Label" name="fair_note" prop:role='["fine-print"]'></anvil-component>
+          </section>
+        </div>
+        <section class="bw-sec bw-noprint">
+          <h2>Change the numbers</h2>
+          <div class="bw-fields">
+            <label class="ui-field"><span>Open this % under the start</span><anvil-component type="TextBox" name="room_box"></anvil-component></label>
+            <label class="ui-field"><span>Your most, tax and fees included</span><anvil-component type="TextBox" name="budget_box" prop:placeholder="no limit typed"></anvil-component></label>
+            <label class="ui-field"><span>Repairs it needs</span><anvil-component type="TextBox" name="repairs_box" prop:placeholder="0"></anvil-component></label>
+            <label class="ui-field is-wide"><span>Reasons of your own <em>(one per line, only what is true)</em></span><anvil-component type="TextArea" name="extra_box" prop:height="84"></anvil-component></label>
+          </div>
+          <div class="bw-cta"><anvil-component type="Button" name="save_button" prop:text="Work it out again" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Label" name="fees_note" prop:role='["fine-print"]'></anvil-component></div>
+        </section>
+        <section class="bw-sec bw-noprint" anvil:name="msg_wrap">
+          <h2>In writing, if you prefer</h2>
+          <anvil-component type="TextArea" name="msg_box" prop:height="190"></anvil-component>
+          <anvil-component type="Button" name="copy_button" prop:text="Copy the message" prop:role='["btn", "ic-copy"]'></anvil-component>
+        </section>
+        <p class="fine-line">From your own ads, inspection and budget on CarChoice. It is a plan for a conversation, not a valuation. Have a mechanic look at the car before you pay.</p>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

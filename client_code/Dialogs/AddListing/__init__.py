@@ -10,9 +10,10 @@ CURRENCIES = ["USD", "CAD", "EUR", "GBP", "AUD"]
 
 class AddListing(AddListingTemplate):
     """Save (or edit: listing=) a listing someone found. car_id preselects the car. Closes with the saved listing,
-    or None. Mileage is typed in the unit the person uses (km or miles, from the Explore units choice)."""
+    or None. Mileage is typed in the unit the person uses (km or miles, from the Explore units choice).
+    prefill = the same fields without an id (Pages/Paste: what was read in an ad, to check before saving)."""
 
-    def __init__(self, listing=None, car_id=None, currency=None, **properties):
+    def __init__(self, listing=None, car_id=None, currency=None, prefill=None, **properties):
         super().__init__(**properties)
         self.listing = listing or {}
         self.miles = fmt.units() == "imperial"
@@ -26,7 +27,7 @@ class AddListing(AddListingTemplate):
         self.car_dd.items = items
         self.currency_dd.items = CURRENCIES
         self.status_dd.items = STATUSES
-        li = self.listing
+        li = self.listing or prefill or {}
         self.car_dd.selected_value = li.get("car_id") or car_id or ""
         self.currency_dd.selected_value = li.get("currency") or currency or "USD"
         self.status_dd.selected_value = li.get("status") or "Watching"

@@ -1,0 +1,31 @@
+<anvil-form layout="CarChoice.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap bw-page bw-inspect">
+      <anvil-component type="Label" name="title" prop:role='["bw-h1"]'></anvil-component>
+      <anvil-component type="Label" name="lead" prop:role='["bw-lead"]'></anvil-component>
+      <div anvil:name="list_box">
+        <anvil-component type="RepeatingPanel" name="list_panel" prop:item_template="CarChoice.Items.InspectRow" prop:role='["bw-rows"]'></anvil-component>
+        <div class="ui-empty" anvil:name="no_list"><i class="ic ic-check"></i><h2>No inspection yet</h2><p>Open one from a saved ad, or from any car's page with the model year you're going to see.</p>
+          <div class="bw-cta is-mid"><a class="ui-btn primary" href="#listings">My saved ads</a><a class="ui-btn" href="#explore">Find the car</a></div></div>
+      </div>
+      <div anvil:name="one_box">
+        <div class="bw-prog bw-noprint"><div class="bw-prog-in"><anvil-component type="Label" name="progress" prop:role='["bw-title"]'></anvil-component><anvil-component type="Label" name="net" prop:role='["bw-net"]'></anvil-component></div><i class="bw-prog-bar" aria-hidden="true"><i anvil:dom-node="bar"></i></i></div>
+        <div class="bw-know"><anvil-component type="Label" name="nhtsa_text"></anvil-component> <a target="_blank" rel="noopener" href="https://www.nhtsa.gov/recalls" anvil:name="nhtsa_link">NHTSA's record</a></div>
+        <anvil-component type="RepeatingPanel" name="groups_panel" prop:item_template="CarChoice.Items.CheckGroup"></anvil-component>
+        <section class="bw-sec">
+          <h2>What you found</h2>
+          <anvil-component type="Label" name="stop_box" prop:role='["msg-error"]'></anvil-component>
+          <anvil-component type="Label" name="sum_line" prop:role='["bw-say"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="bad_panel" prop:item_template="CarChoice.Items.AdLine" prop:role='["bw-lines"]'></anvil-component>
+          <p>This is a count of your ticks, not a judgement of the car. Whatever it says, have a mechanic look at it before you pay.</p>
+          <label class="ui-field"><span>Notes on the visit</span><anvil-component type="TextArea" name="note_box" prop:height="90"></anvil-component></label>
+          <div class="bw-cta bw-noprint"><a class="ui-btn primary" href="#sheet" anvil:name="offer_link">Turn it into an offer</a><anvil-component type="Button" name="print_button" prop:text="Print the list" prop:role='["btn", "ic-print"]'></anvil-component></div>
+          <p class="small muted bw-noprint" anvil:name="no_account">Without an account the ticks stay in this browser only. <a href="#auth/signup">A free account</a> keeps them for you elsewhere too.</p>
+          <anvil-component type="Label" name="ready" prop:role='["fine-print", "bw-noprint"]'></anvil-component>
+          <p class="fine-line">Photos stay on this device and are never sent. They are gone when you delete them or clear this browser.</p>
+          <anvil-component type="Label" name="sources" prop:role='["fine-print"]'></anvil-component>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

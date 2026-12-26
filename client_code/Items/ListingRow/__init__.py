@@ -1,9 +1,10 @@
 from anvil import *
 
 from ._anvil_designer import ListingRowTemplate
-from ... import fmt, state
+from ... import fmt, router, state
+from ..WatchRow import seen_line
 
-VERDICT_ROLE = {"Good price": "badge-good", "Fair price": "badge-brand", "Pricey": "badge-warn"}
+VERDICT_ROLE = {"Good price": "badge-good", "Fair price": "badge-brand", "Pricey": "badge-warn", "Not enough data": "badge-plain"}
 
 
 class ListingRow(ListingRowTemplate):
@@ -26,12 +27,23 @@ class ListingRow(ListingRowTemplate):
         if sc:
             self.verdict.text = sc["verdict"]
             self.verdict.role = ["badge", VERDICT_ROLE.get(sc["verdict"], "badge-brand")]
-            self.score_note.text = "%d of %d for this model · fair ≈ %s" % (sc["rank"], sc["of"], fmt.money(sc["fair"], it["currency"]))
+            self.score_note.text = ("%d of %d for this model · fair ≈ %s" % (sc["rank"], sc["of"], fmt.money(sc["fair"], it["currency"]))) if sc["enough"] else \
+                "%d of the %d ads a verdict needs" % (sc["of"], sc["need"])
         else:
             self.verdict.visible = False
             self.score_note.text = ("Add a price and year to compare" if not (it.get("price") and it.get("year"))
-                                    else ("Pick the car to compare" if not it.get("car_id") else "Save another listing of this model to compare"))
+                                    else ("Pick the car to compare" if not it.get("car_id") else "Save two more ads of this model for a verdict"))
         self.too_good.visible = bool(sc and sc.get("ratio") and sc["ratio"] <= 0.75)
+        self.behind_button.visible = bool(it.get("car_id") and it.get("price") and it.get("year"))
+        self.seen.text = seen_line(it)
+        gone = it["watch"]["gone"]
+        self.gone_badge.visible = gone
+        state.set_attr(self.inspect_link, "href", router.href("inspect", "listing", it["id"]))
+        state.set_attr(self.offer_link, "href", router.href("sheet", it["id"]))
+        for el, what in ((self.inspect_link, "Inspection checklist"), (self.offer_link, "Offer")):
+            state.set_attr(el, "aria-label", "%s for %s" % (what, it["title"]))
+        state.set_control_attr(self.behind_button, "aria-label", "The ads behind the price of %s" % it["title"])
+        state.set_control_attr(self.watch_button, "aria-label", "Look again at %s" % it["title"])
         self._draw_deal()
         self.row.classes["is-out"] = it["status"] in ("Not for me",)
         self.row.classes["is-bought"] = it["status"] == "Bought"
@@ -69,6 +81,14 @@ class ListingRow(ListingRowTemplate):
         self.item["deal"] = None if r == "cleared" else r
         self._draw_deal()
         state.toast("Deal check cleared." if r == "cleared" else "Deal check saved.", "ok")
+
+    @handle("behind_button", "click")
+    def behind_button_click(self, **event_args):
+        self.parent.raise_event("x-behind", item=self.item)
+
+    @handle("watch_button", "click")
+    def watch_button_click(self, **event_args):
+        self.parent.raise_event("x-watch", item=self.item)
 
     @handle("status_dd", "change")
     def status_dd_change(self, **event_args):

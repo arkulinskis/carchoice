@@ -1,0 +1,19 @@
+<div class="bw-watch">
+  <div class="bw-watch-main">
+    <anvil-component type="Label" name="title" prop:role='["bw-title"]'></anvil-component>
+    <p class="bw-watch-line"><anvil-component type="Label" name="price" prop:role='["bw-price"]'></anvil-component><anvil-component type="Label" name="seen" prop:role='["fine-print"]'></anvil-component></p>
+  </div>
+  <div class="bw-watch-act">
+    <a class="ui-btn sm" target="_blank" rel="noopener" href="#listings" anvil:name="open_link"><i class="ic ic-external"></i>Open the ad</a>
+    <span class="bw-saw" role="group" aria-label="What did you see?">
+      <anvil-component type="Button" name="same_button" prop:text="Same price" prop:role='["btn", "btn-sm"]'></anvil-component>
+      <anvil-component type="Button" name="new_button" prop:text="New price" prop:role='["btn", "btn-sm"]'></anvil-component>
+      <anvil-component type="Button" name="gone_button" prop:text="Gone" prop:role='["btn", "btn-sm"]'></anvil-component>
+      <anvil-component type="Button" name="back_button" prop:text="It's back" prop:role='["btn", "btn-sm"]'></anvil-component>
+    </span>
+  </div>
+  <div class="bw-newprice" anvil:name="new_box">
+    <label class="ui-field"><span>New asking price</span><anvil-component type="TextBox" name="price_box" prop:placeholder="28500"></anvil-component></label>
+    <anvil-component type="Button" name="save_button" prop:text="Save the price" prop:role='["btn", "btn-primary"]'></anvil-component>
+  </div>
+</div>

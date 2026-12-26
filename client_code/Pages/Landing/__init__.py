@@ -1,5 +1,6 @@
 from anvil import *
 import anvil.js
+import anvil.server
 from anvil.js import window
 
 from ._anvil_designer import LandingTemplate
@@ -12,15 +13,15 @@ YT_HOWTO = "uJzdyEFVJgs"
 
 
 class Landing(LandingTemplate):
-    """#landing, the front page (Persuade): the promise, the live example (Components/HeroDemo), the Watch section
-    (pitch + how-to videos, click-to-play), how it works, features, where the data comes from, FAQ. Static copy lives in
-    the template. After it shows, the catalogue is fetched quietly so Explore opens at once, and the real model count replaces the placeholder."""
+    """#landing, the front page: a car to shape (Components/Shaper), the way from the table to the keys, a worked example of the
+    price check, what is free, where the numbers come from, and the two videos (click-to-play). Static copy lives in the
+    template. After it shows, the catalogue is fetched quietly: the shaper counts with it and Explore opens at once."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
         if state.me():
-            state.set_attr(self.signup_link, "href", "#picks")
-            anvil.js.get_dom_node(self.signup_link).textContent = "Your five"
+            state.set_attr(self.signup_link, "href", "#home")
+            anvil.js.get_dom_node(self.signup_link).textContent = "Go to this week"
         self._warm = anvil.js.report_exceptions(self._prefetch)
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
         self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
@@ -44,6 +45,12 @@ class Landing(LandingTemplate):
 
     def _prefetch(self):
         catalog.prefetch()
-        n = catalog.count()
-        if n:
-            self.count_label.text = "%d models in the table" % n
+        if catalog.count():
+            self.shaper.set_data(catalog.text())
+        try:
+            s = anvil.server.call_s("lifetime_status")
+        except anvil.server.AppOfflineError:
+            return
+        if s.get("gate"):
+            self.price_line.text = "$%s once" % int(s["price"])
+            self.price_more.text = "For the buying kit. Not per report, not per car, no subscription. No ads, no cut from any sale."

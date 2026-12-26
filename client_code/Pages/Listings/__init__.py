@@ -19,7 +19,8 @@ class Listings(ListingsTemplate):
         self.sort_dd.items = SORTS
         self.sort_dd.selected_value = "value"
         state.set_control_attr(self.sort_dd, "aria-label", "Sort")
-        for ev, fn in (("x-edit", self._edit), ("x-deleted", self._reload), ("x-status", self._redraw)):
+        for ev, fn in (("x-edit", self._edit), ("x-deleted", self._reload), ("x-status", self._redraw),
+                       ("x-behind", self._behind), ("x-watch", self._watch)):
             self.list_panel.add_event_handler(ev, fn)
         self._reload()
 
@@ -44,7 +45,7 @@ class Listings(ListingsTemplate):
             items = [i for i in items if i["status"] != "Not for me"]
         how = self.sort_dd.selected_value
         if how == "value":
-            items.sort(key=lambda i: (i["car_name"] or "~", (i["score"] or {}).get("ratio", 9), -(i["price"] or 0)))
+            items.sort(key=lambda i: (i["car_name"] or "~", (i["score"] or {}).get("ratio") or 9, -(i["price"] or 0)))
         elif how == "price":
             items.sort(key=lambda i: (i["price"] is None, i["price"] or 0))
         elif how == "km":
@@ -78,6 +79,16 @@ class Listings(ListingsTemplate):
         car = self.car_filter if self.car_filter not in ("", "-") else None
         if alert(AddListing(car_id=car), buttons=[], role="app-dialog", large=True):
             state.toast("Listing saved.", "ok")
+            self._reload()
+
+    def _behind(self, item, **event_args):
+        from ...Dialogs.Comparables import Comparables
+        if alert(Comparables(listing_id=item["id"]), buttons=[], role="app-dialog", large=True) == "add":
+            router.go("paste")
+
+    def _watch(self, item, **event_args):
+        from ...Dialogs.WatchAd import WatchAd
+        if alert(WatchAd(listing=item), buttons=[], role="app-dialog", large=True):
             self._reload()
 
     def _edit(self, item, **event_args):

@@ -8,7 +8,7 @@ the pages say so.
 """
 import json
 
-from . import carmath, fmt, state
+from . import carmath, fmt, prefs, state
 from .carmath import kind_of  # noqa: F401 (used by the pages as cost.kind_of)
 
 KEY = "cost"
@@ -17,9 +17,12 @@ CURRENCIES = {"USD": 1.0, "CAD": 1.4, "EUR": 0.86, "GBP": 0.75, "AUD": 1.5}   # 
 
 def defaults(units=None):
     imp = (units or fmt.units()) == "imperial"
+    cur = prefs.get().get("currency")
+    cur = cur if cur in CURRENCIES else "USD"
+    fx = CURRENCIES[cur]
     return {"years": 5, "new": True, "distance": 12000 if imp else 15000, "fuel": 3.4 if imp else 1.65,
-            "power": 0.17 if imp else 0.22, "insurance": 1800 if imp else 1100, "down": 20, "rate": 7.0, "term": 5,
-            "currency": "USD", "fx": 1.0, "tyre_set": 0, "winter": False, "units": "imperial" if imp else "metric"}
+            "power": 0.17 if imp else 0.22, "insurance": int(round((1800 if imp else 1100) * fx, -2)), "down": 20, "rate": 7.0, "term": 5,
+            "currency": cur, "fx": fx, "tyre_set": 0, "winter": False, "units": "imperial" if imp else "metric"}
 
 
 def get():

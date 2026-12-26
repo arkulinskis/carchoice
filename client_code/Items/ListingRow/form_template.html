@@ -4,6 +4,12 @@
       <anvil-component type="Link" name="title_link" prop:role='["ls-title"]' bind:text="self.item['title']" bind:url="self.item['url']"></anvil-component>
       <anvil-component type="Label" name="meta" prop:role='["fine-print", "ls-meta"]'></anvil-component>
       <anvil-component type="Label" name="notes" prop:role='["ls-notes"]' bind:text="self.item['notes']" bind:visible="bool(self.item['notes'])"></anvil-component>
+      <anvil-component type="Label" name="seen" prop:role='["fine-print", "ls-seen"]'></anvil-component>
+      <div class="ls-next">
+        <anvil-component type="Button" name="watch_button" prop:text="Look again" prop:role='["textbtn"]'></anvil-component>
+        <a href="#inspect" anvil:name="inspect_link">Inspection checklist</a>
+        <a href="#sheet" anvil:name="offer_link">Make an offer</a>
+      </div>
     </div>
     <div class="ls-price">
       <anvil-component type="Label" name="price" prop:role='["ls-amount"]'></anvil-component>
@@ -12,6 +18,8 @@
     <div class="ls-score">
       <anvil-component type="Label" name="verdict" prop:role='["badge"]'></anvil-component>
       <anvil-component type="Label" name="score_note" prop:role='["fine-print"]'></anvil-component>
+      <anvil-component type="Button" name="behind_button" prop:text="See the ads behind it" prop:role='["textbtn"]'></anvil-component>
+      <anvil-component type="Label" name="gone_badge" prop:text="Ad is gone" prop:role='["badge", "badge-plain"]' prop:visible="false"></anvil-component>
       <anvil-component type="Label" name="too_good" prop:text="Too good to be true?" prop:role='["badge", "badge-bad"]' prop:visible="false"></anvil-component>
       <anvil-component type="Label" name="deal_line" prop:role='["fine-print", "ls-deal"]'></anvil-component>
     </div>

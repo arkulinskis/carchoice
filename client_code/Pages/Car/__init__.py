@@ -1,3 +1,5 @@
+import datetime
+
 import anvil.server
 from anvil import *
 from anvil.js import window
@@ -52,6 +54,12 @@ class Car(CarTemplate):
             state.set_attr(self.brand_site, "rel", "noopener")
         self.cost_card.set_car(s)
         self.safety_card.set_car(car)
+        self.winter_card.set_car(s)
+        self.range_card.set_car(car["name"], s)
+        year = datetime.date.today().year
+        self.year_dd.items = [str(y) for y in range(year + 1, year - 16, -1)]
+        self.year_dd.selected_value = str(year - 2)
+        state.set_control_attr(self.year_dd, "aria-label", "Model year you're going to see")
         self._draw()
         self._draw_pick()
 
@@ -77,6 +85,7 @@ class Car(CarTemplate):
         fmt.set_units(str(event.currentTarget.getAttribute("data-u")))
         self._draw()
         self.cost_card.refresh()
+        self.range_card.refresh()
 
     def _draw_pick(self):
         on = self.car_id in picks.ids()
@@ -88,6 +97,10 @@ class Car(CarTemplate):
     def pick_button_click(self, **event_args):
         picks.toggle(self.car_id)
         self._draw_pick()
+
+    @handle("inspect_button", "click")
+    def inspect_button_click(self, **event_args):
+        router.go("inspect", "car", self.car_id, self.year_dd.selected_value)
 
     @handle("find_button", "click")
     def find_button_click(self, **event_args):

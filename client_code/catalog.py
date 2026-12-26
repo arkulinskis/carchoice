@@ -4,6 +4,8 @@ JavaScript engine (cc-explore.js). The browser's Python never unpacks it (that w
     catalog.text()      the JSON text (one server call; it answers "same" when the cached copy is current)
     catalog.prefetch()  warm the cache quietly (the landing page does this, so Explore opens at once)
 """
+import json
+
 import anvil.server
 from anvil.js import window
 
@@ -72,3 +74,22 @@ def count():
         return int(window.JSON.parse(_c["json"]).cars.length)
     except Exception:
         return 0
+
+
+def specs(ids):
+    """[{"id", "s": every spec}] for a few cars, in the order asked for (hidden or deleted ones are left out)."""
+    kit = getattr(window, "CC", None)
+    if not ids or not kit or not getattr(kit, "byId", None):
+        return []
+    return json.loads(kit.byId(text(), json.dumps(list(ids))))
+
+
+def shape(car):
+    """What the drawings need (theme/assets/cc-shape.js), or None when a size is missing."""
+    s = car["s"]
+    if not (s.get("length") and s.get("height") and s.get("ground")):
+        return None
+    drive = s.get("drive") or []
+    return {"id": car["id"], "name": "%s %s" % (s.get("make"), s.get("model")), "l": s["length"], "h": s["height"], "g": s["ground"],
+            "w": s.get("width") or 1850, "wb": s.get("wheelbase"), "body": s.get("body") or "",
+            "drive": "AWD" if ("AWD" in drive or "4WD" in drive) else (drive[0] if drive else "")}

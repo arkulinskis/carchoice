@@ -6,6 +6,12 @@
     <button type="button" anvil:name="used_on" anvil:on-dom:click="self.cond_click" data-c="used">Buying used</button>
   </div>
   <div class="al-grid">
+    <label class="ui-field"><span>Currency</span>
+      <anvil-component type="DropDown" name="currency_dd"></anvil-component>
+    </label>
+    <label class="ui-field" anvil:name="fx_field"><span>One US dollar is worth <em>(rough start, type today's)</em></span>
+      <anvil-component type="TextBox" name="fx_box" prop:type="number"></anvil-component>
+    </label>
     <label class="ui-field"><span>Years you'll keep it</span>
       <anvil-component type="DropDown" name="years_dd"></anvil-component>
     </label>
@@ -30,8 +36,12 @@
     <label class="ui-field"><span>Loan length</span>
       <anvil-component type="DropDown" name="term_dd"></anvil-component>
     </label>
+    <label class="ui-field"><span>A set of tyres <em>(empty: estimate by size)</em></span>
+      <anvil-component type="TextBox" name="tyre_box" prop:type="number"></anvil-component>
+    </label>
+    <div class="cs-winter"><anvil-component type="CheckBox" name="winter_box" prop:text="Add a set of winter tyres"></anvil-component></div>
   </div>
-  <p class="fine small muted">Amounts are in the same currency as the car's price. Paying cash? Set the down payment to 100. Value lost uses 20% in the first year for a new car, then 12% a year; maintenance rises 8% a year with the car's age.</p>
+  <p class="fine small muted">All amounts are in the currency you pick. Base prices in the table are US dollars and are turned into it at your rate. Paying cash? Set the down payment to 100. Value lost uses 20% in the first year for a new car, then 12% a year; maintenance rises 8% a year with the car's age.</p>
   <anvil-component type="Label" name="message" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
   <div class="ui-row between">
     <anvil-component type="Button" name="reset_button" prop:text="Back to defaults" prop:role='["btn", "btn-ghost", "btn-sm"]'></anvil-component>

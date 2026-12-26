@@ -6,7 +6,7 @@ from ... import cost
 YEARS = [(str(n) + (" year" if n == 1 else " years"), n) for n in (1, 2, 3, 4, 5, 6, 7, 8, 10, 12)]
 TERMS = [("No loan", 0)] + [("%d years" % n, n) for n in (2, 3, 4, 5, 6, 7, 8)]
 LIMITS = {"distance": (0, 200000), "fuel": (0, 50), "power": (0, 5), "insurance": (0, 100000), "down": (0, 100),
-          "rate": (0, 40)}
+          "rate": (0, 40), "fx": (0.01, 1000), "tyre_set": (0, 20000)}
 
 
 class CostSettings(CostSettingsTemplate):
@@ -20,6 +20,7 @@ class CostSettings(CostSettingsTemplate):
         self.dom_nodes["fuel_cap"].textContent = "Fuel price per gallon" if imp else "Fuel price per litre"
         self.years_dd.items = YEARS
         self.term_dd.items = TERMS
+        self.currency_dd.items = list(cost.CURRENCIES)
         self._fill(self.a)
 
     def _fill(self, a):
@@ -32,7 +33,18 @@ class CostSettings(CostSettingsTemplate):
         self.insurance_box.text = a["insurance"]
         self.down_box.text = a["down"]
         self.rate_box.text = a["rate"]
+        self.currency_dd.selected_value = a["currency"]
+        self.fx_box.text = a["fx"]
+        self.tyre_box.text = a["tyre_set"] or ""
+        self.winter_box.checked = bool(a["winter"])
+        self.fx_field.visible = a["currency"] != "USD"
         self._draw_cond()
+
+    @handle("currency_dd", "change")
+    def currency_dd_change(self, **event_args):
+        cur = self.currency_dd.selected_value
+        self.fx_box.text = str(cost.CURRENCIES[cur])
+        self.fx_field.visible = cur != "USD"
 
     def _draw_cond(self):
         self.new_on.classes["on"] = self.new
@@ -43,14 +55,16 @@ class CostSettings(CostSettingsTemplate):
         self._draw_cond()
 
     def _read(self):
-        out = dict(self.a, new=self.new, years=self.years_dd.selected_value or 5, term=self.term_dd.selected_value or 0)
+        out = dict(self.a, new=self.new, years=self.years_dd.selected_value or 5, term=self.term_dd.selected_value or 0,
+                   currency=self.currency_dd.selected_value or "USD", winter=self.winter_box.checked)
         names = {"distance": "Distance", "fuel": "Fuel price", "power": "Electricity price", "insurance": "Insurance",
-                 "down": "Down payment", "rate": "Loan rate"}
+                 "down": "Down payment", "rate": "Loan rate", "fx": "The exchange rate",
+                 "tyre_set": "The price of a set of tyres"}
         for k, box in (("distance", self.distance_box), ("fuel", self.fuel_box), ("power", self.power_box),
-                       ("insurance", self.insurance_box), ("down", self.down_box), ("rate", self.rate_box)):
+                       ("insurance", self.insurance_box), ("down", self.down_box), ("rate", self.rate_box), ("fx", self.fx_box), ("tyre_set", self.tyre_box)):
             v = box.text
             if v in (None, ""):
-                v = 0
+                v = 1 if k == "fx" else 0
             try:
                 v = float(v)
             except (TypeError, ValueError):

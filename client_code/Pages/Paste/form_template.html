@@ -1,0 +1,41 @@
+<anvil-form layout="CarChoice.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap bw-page">
+      <div class="bw-split">
+        <section class="bw-form">
+          <anvil-component type="Label" name="title" prop:text="Check an ad you found" prop:role='["bw-h1"]'></anvil-component>
+          <p class="bw-lead">Paste the address, the text of the ad, or both. CarChoice never opens the page: it reads only what you paste, and stores nothing until you save it.</p>
+          <label class="ui-field"><span>Address of the ad</span><anvil-component type="TextBox" name="url_box" prop:placeholder="https://..."></anvil-component></label>
+          <label class="ui-field"><span>Text of the ad <em>(select all on the page, copy, paste here)</em></span><anvil-component type="TextArea" name="text_box" prop:height="220" prop:placeholder="2021 Toyota RAV4 XLE, 61,000 km, $29,500, private sale..."></anvil-component></label>
+          <anvil-component type="Label" name="message" prop:role='["msg-error"]'></anvil-component>
+          <anvil-component type="Button" name="read_button" prop:text="Read it" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+        </section>
+        <div class="bw-out">
+          <div class="bw-wait" anvil:name="wait">
+            <p>It looks for</p>
+            <ul><li>the car, the year, the price, the distance and the seller</li><li>signs of a scam: deposits, gift cards, "my shipper"</li><li>what the ad leaves out, as questions for the seller</li></ul>
+          </div>
+          <div anvil:name="out" class="bw-result">
+            <section>
+              <anvil-component type="Label" name="found_title" prop:role='["bw-h2"]'></anvil-component>
+              <anvil-component type="Label" name="found_note" prop:role='["fine-print"]'></anvil-component>
+              <anvil-component type="RepeatingPanel" name="found_panel" prop:item_template="CarChoice.Items.ReadRow" prop:role='["bw-rows"]'></anvil-component>
+              <anvil-component type="Label" name="rough" prop:role='["fine-print", "bw-rough"]'></anvil-component>
+              <div class="bw-cta"><anvil-component type="Button" name="save_button" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Label" name="save_note" prop:role='["fine-print"]'></anvil-component></div>
+              <p class="bw-links" anvil:name="car_links"><a href="#explore" anvil:name="car_link">Recalls, costs and winter score</a><a href="#inspect" anvil:name="check_link">Inspection checklist</a></p>
+            </section>
+            <section anvil:name="signs_box">
+              <anvil-component type="Label" name="signs_title" prop:role='["bw-h2"]'></anvil-component>
+              <anvil-component type="Label" name="no_signs" prop:text="That is good, not proof. Still see the car, the papers and the person before any money moves." prop:role='["fine-print"]'></anvil-component>
+              <anvil-component type="RepeatingPanel" name="signs_panel" prop:item_template="CarChoice.Items.SignRow" prop:role='["bw-rows"]'></anvil-component>
+            </section>
+            <section>
+              <div class="bw-sec-head"><anvil-component type="Label" name="ask_title" prop:text="Ask the seller" prop:role='["bw-h2"]'></anvil-component><anvil-component type="Button" name="copy_button" prop:text="Copy the questions" prop:role='["btn", "btn-sm", "ic-copy"]'></anvil-component></div>
+              <anvil-component type="RepeatingPanel" name="ask_panel" prop:item_template="CarChoice.Items.AdLine" prop:role='["bw-asks"]'></anvil-component>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

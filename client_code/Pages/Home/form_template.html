@@ -1,0 +1,35 @@
+<anvil-form layout="CarChoice.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap bw-home">
+      <section class="bw-next">
+        <div class="bw-next-text">
+          <anvil-component type="Label" name="title" prop:role='["bw-h1"]'></anvil-component>
+          <anvil-component type="Label" name="say" prop:role='["bw-lead"]'></anvil-component>
+          <div class="bw-cta">
+            <anvil-component type="Button" name="a_button" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+            <anvil-component type="Button" name="b_button" prop:role='["btn", "btn-lg"]'></anvil-component>
+          </div>
+        </div>
+        <figure class="bw-next-stage">
+          <div class="bw-stage" anvil:dom-node="stage"></div>
+          <figcaption><anvil-component type="Label" name="shape_note" prop:role='["fine-print"]'></anvil-component></figcaption>
+        </figure>
+      </section>
+      <anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="CarChoice.Items.StepItem" prop:role='["bw-steps"]'></anvil-component>
+
+      <section class="bw-sec" anvil:name="due_box">
+        <h2>Still there?</h2>
+        <p class="muted">You looked at these three or more days ago. CarChoice can't open ads by itself: open each one and tap what you see.</p>
+        <anvil-component type="RepeatingPanel" name="due_panel" prop:item_template="CarChoice.Items.WatchRow" prop:role='["bw-rows"]'></anvil-component>
+      </section>
+
+      <section class="bw-sec" anvil:name="five_box">
+        <div class="bw-sec-head"><anvil-component type="Label" name="five_title" prop:role='["bw-h2"]'></anvil-component>
+          <nav class="bw-links" aria-label="About your five"><a href="#picks">Notes and order</a><a href="#compare">Compare</a><a href="#cost">Five-year cost</a></nav></div>
+        <div class="cz-row" anvil:dom-node="five"></div>
+      </section>
+
+      <p class="bw-couple"><i class="ic ic-users"></i><a href="#couple" anvil:name="couple_link"><anvil-component type="Label" name="couple_line"></anvil-component></a></p>
+    </div>
+  </anvil-block>
+</anvil-form>

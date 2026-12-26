@@ -10,9 +10,13 @@ session_guard.start()  # an expired server session reloads quietly instead of "S
 LEGAL_THEME = {"accent": "#1f5f8b"}  # colours for the Privacy & Terms page (match --c-brand in app.css)
 
 legal.setup(LEGAL_THEME)
-state.set_me(anvil.server.call("get_me"))
+try:
+    state.set_me(anvil.server.call("get_me"))
+except anvil.server.AppOfflineError:  # an inspection opened earlier still works without a connection (Pages/Inspect)
+    state.set_offline()
 if state.me():
     legal.refresh_soon()
 from . import lifetime  # one-time unlock: free until the App Secret stripe_secret_key is set
-lifetime.handle_return()
+if not state.offline():
+    lifetime.handle_return()
 router.start()

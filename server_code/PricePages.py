@@ -7,6 +7,7 @@ its spread, our cost view, NHTSA's records for that model year, and an anonymous
 enough. No invented market prices: with too few ads the page says so.
 """
 import html
+from typing import Any, cast
 
 import anvil.server
 from anvil.tables import app_tables
@@ -24,8 +25,9 @@ ASSUME = {"years": 5, "new": False, "distance": 12000, "fuel": 3.4, "power": 0.1
 e = html.escape
 
 # the sitemap and the "Pages" list of llms.txt are built from these two lists (seo_routes.py itself is generated: not edited)
-SEO.SEO.setdefault("sitemap_extra", []).extend(["/good-price"] + [p for p, _, _ in PAGES])
-SEO.SEO.setdefault("pages", []).append(["Is this a good price? Eight used models checked", "/good-price"])
+FACTS = cast(Any, SEO.SEO)
+FACTS.setdefault("sitemap_extra", []).extend(["/good-price"] + [p for p, _, _ in PAGES])
+FACTS.setdefault("pages", []).append(["Is this a good price? Eight used models checked", "/good-price"])
 
 
 def usd(v):
@@ -75,7 +77,7 @@ def _page(o, path, title, desc, h1, lead, body):
 <main><div class="wrap">%(body)s</div></main>
 <footer><div class="wrap">CarChoice is made by <a href="https://arkvital.com">Arkvital</a> in Montreal, Canada. It sells no cars and takes no commission.
 <a href="%(o)s/about">About</a> &middot; <a href="%(o)s/good-price">All checked models</a></div></footer></body></html>""" % {
-        "t": e(title), "d": e(desc), "o": e(o), "p": e(path), "icon": e(s.get("icon", "icon-512.png")), "style": SEO._style(), "own": STYLE,
+        "t": e(title), "d": e(desc), "o": e(o), "p": e(path), "icon": e(str(s.get("icon", "icon-512.png"))), "style": SEO._style(), "own": STYLE,
         "h1": e(h1), "lead": e(lead), "body": body}
 
 
@@ -194,7 +196,7 @@ if SEO.ROUTE:
             t = model_page(SEO.origin(), slug, year)
             return _html(t) if t else _html(index_page(SEO.origin()), 404)
         good_price.__name__ = "good_price_%d" % i
-        return SEO.ROUTE(path)(good_price)
+        return cast(Any, SEO.ROUTE)(path)(good_price)
 
     for _i, (_p, _s, _y) in enumerate(PAGES):
         _route(_i, _p, _s, _y)

@@ -5,7 +5,7 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, picks, prefs, router, state
+from ... import auth, lifetime, picks, prefs, router, state
 
 THEMES = ["auto", "light", "dark"]
 
@@ -46,7 +46,7 @@ class Shell(ShellTemplate):
         self.nav_markets.classes["on"] = page == "markets"
         self.tabbar.visible = bool(me)
         self.menu.visible = False
-        state.set_attr(self.brand, "href", "#explore" if me else "#landing")
+        state.set_attr(self.brand, "href", "#home" if me else "#landing")
         links = [{"page": p, "label": label, "icon": icon, "on": p == page} for p, label, icon in router.NAV] if me else []
         self.nav_panel.items = links
         self.tab_panel.items = links
@@ -55,6 +55,7 @@ class Shell(ShellTemplate):
             self.menu_name.text = me.get("name") or ""
             self.menu_email.text = me.get("email") or ""
             self.admin_link.visible = bool(me.get("is_admin"))
+            self.lifetime_link.visible = lifetime.gate_on()
         self._show_theme()
 
     # ---- account menu
@@ -89,6 +90,10 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def lifetime_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
 
     def feedback_click(self, event):
         self.menu.visible = False

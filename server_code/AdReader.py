@@ -154,12 +154,11 @@ def read(url, text, cars):
         put("km", km, _words(text, m.start(), m.end(), 6), "ad")
         break
 
-    if re.search(r"\b(private (sale|seller)|by owner|proprietaire|particulier|one owner selling)\b", low):
-        m = re.search(r"\b(private (sale|seller)|by owner|proprietaire|particulier|one owner selling)\b", low)
-        put("seller", "Private seller", _words(text, m.start(), m.end()), "ad")
-    elif re.search(r"\b(dealer(ship)?|concessionnaire|financing available|financement|omvic|amvic)\b", low):
-        m = re.search(r"\b(dealer(ship)?|concessionnaire|financing available|financement|omvic|amvic)\b", low)
-        put("seller", "Dealer", _words(text, m.start(), m.end()), "ad")
+    private = re.search(r"\b(private (sale|seller)|by owner|proprietaire|particulier|one owner selling)\b", low)
+    dealer = re.search(r"\b(dealer(ship)?|concessionnaire|financing available|financement|omvic|amvic)\b", low)
+    who = private or dealer
+    if who:
+        put("seller", "Private seller" if private else "Dealer", _words(text, who.start(), who.end()), "ad")
 
     for key, rx, say in SIGNS:
         m = re.search(rx, low)

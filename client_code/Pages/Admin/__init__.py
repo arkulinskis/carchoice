@@ -59,6 +59,11 @@ class Admin(AdminTemplate):
         self.demo_line.text = "Demo data is %s (%d demo people). New feedback: %d (it arrives in Prepsto)." % (
             d["demo"]["state"], d["demo"]["counts"].get("users", 0), d["feedback_new"])
 
+    @handle("sales_button", "click")
+    def sales_button_click(self, **event_args):
+        from ...Dialogs.LifetimeSales import LifetimeSales
+        alert(LifetimeSales(), buttons=[], role="app-dialog", large=True)
+
     # ---- feedback
     def _feedback(self):
         d = state.call("list_feedback", None)

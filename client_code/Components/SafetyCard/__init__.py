@@ -13,9 +13,9 @@ class SafetyCard(SafetyCardTemplate):
     Call set_car(car) once with the car dict from get_car."""
 
     def __init__(self, **properties):
-        self.car = None
-        self.data = None
-        self.gen_from = None
+        self.car: dict = {}
+        self.data: dict = {}
+        self.gen_from: int = 0
         self.this = 2026
         self.all = False
         self._shown = False
@@ -33,7 +33,7 @@ class SafetyCard(SafetyCardTemplate):
         years = list(range(this + 1, this - 13, -1))
         self.year_dd.items = [str(y) for y in years]
         start = s.get("year_from")
-        self.gen_from = int(start) if isinstance(start, (int, float)) else None
+        self.gen_from = int(start) if isinstance(start, (int, float)) else 0
         self.this = this
         self.year_dd.selected_value = str(this - 2)  # owners have had two years to report problems
         state.set_control_attr(self.year_dd, "aria-label", "Model year")
@@ -69,7 +69,7 @@ class SafetyCard(SafetyCardTemplate):
         except Exception:
             r = {"ok": False, "error": "Couldn't reach CarChoice's server. Check your connection and try again."}
         if not r or not r.get("ok"):
-            self.status.text = (r or {}).get("error") or "That didn't work."
+            self.status.text = str((r or {}).get("error") or "That didn't work.")
             self.retry_button.visible = True
             return
         self.data = r

@@ -1,0 +1,18 @@
+---
+custom_component: true
+---
+<div class="bw-fact-wrap">
+<section class="bw-fact" aria-label="Range in winter" anvil:name="box">
+  <h2>Range in winter</h2>
+  <anvil-component type="Label" name="big" prop:role='["bw-huge"]'></anvil-component>
+  <div class="bw-range" aria-hidden="true"><i class="sure" anvil:dom-node="sure"></i><i class="may" anvil:dom-node="may"></i><b anvil:dom-node="day"></b></div>
+  <p class="fine-line"><anvil-component type="Label" name="say"></anvil-component> <a target="_blank" rel="noopener" href="https://www.caa.ca/" anvil:name="src_link"><span anvil:dom-node="src">Source</span></a></p>
+  <div class="ui-seg" role="group" aria-label="How cold" anvil:name="cold_seg"><button type="button" data-c="freezing" anvil:name="c_freezing" anvil:on-dom:click="self.cold_click">Around 0 °C</button><button type="button" data-c="deep" anvil:name="c_deep" anvil:on-dom:click="self.cold_click">-7 to -15 °C</button></div>
+  <div class="bw-range-in">
+    <label class="ui-field"><span anvil:dom-node="day_cap">Kilometres you drive in a day</span><anvil-component type="TextBox" name="day_box"></anvil-component></label>
+    <div><span class="bw-cap">Charging at home</span><div class="ui-seg" role="group" aria-label="Charging at home"><button type="button" data-h="socket" anvil:name="h_socket" anvil:on-dom:click="self.home_click">Socket</button><button type="button" data-h="wall" anvil:name="h_wall" anvil:on-dom:click="self.home_click">Charger</button><button type="button" data-h="none" anvil:name="h_none" anvil:on-dom:click="self.home_click">No</button></div></div>
+  </div>
+  <anvil-component type="Label" name="day_say" prop:role='["bw-say"]'></anvil-component>
+  <anvil-component type="Label" name="tested" prop:role='["fine-print"]'></anvil-component>
+</section>
+</div>

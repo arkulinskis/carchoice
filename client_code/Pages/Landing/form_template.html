@@ -1,95 +1,80 @@
 <anvil-form layout="CarChoice.Layouts.Shell">
   <anvil-block slot="content">
     <div class="page-landing">
-      <section class="lp-hero">
-        <div class="lp-hero-in">
-          <div class="lp-copy">
-            <h1>Narrow hundreds of cars down to <em>your five</em></h1>
-            <p class="lp-lead">CarChoice puts every model in one table with more than 40 filters: price, power, range, cargo, seats, towing, features. Keep the five that fit, search the marketplaces for them, and buy the one that's priced well.</p>
-            <div class="lp-cta">
-              <a class="ui-btn primary lg" href="#explore">Open Explore <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#auth/signup" anvil:name="signup_link">Create a free account</a>
-            </div>
-            <div class="lp-proof">
-              <span><i class="ic ic-check"></i>No account needed to explore</span>
-              <span><i class="ic ic-check"></i><anvil-component type="Label" name="count_label" prop:text="268 models from 52 brands" prop:role='["lp-inline"]'></anvil-component></span>
-              <span><i class="ic ic-check"></i>Free, no ads</span>
-            </div>
+      <section class="lz-hero">
+        <div class="lz-hero-in">
+          <div class="lz-copy">
+            <h1>Shape it. See which real cars fit.</h1>
+            <p class="lz-lead">268 models in one table. Get to five, then to the one worth its price: ads compared, recalls read, an offer ready.</p>
           </div>
-          <div class="lp-demo">
-            <anvil-component type="CarChoice.Components.HeroDemo" name="hero"></anvil-component>
-          </div>
+          <anvil-component type="CarChoice.Components.Shaper" name="shaper"></anvil-component>
         </div>
       </section>
 
-      <section class="lp-section lp-how" id="how">
-        <div class="lp-in">
-          <h2>From hundreds to one, in three moves</h2>
-          <ol class="lp-steps">
-            <li>
-              <h3>Filter like a researcher</h3>
-              <p>Range sliders with a histogram of what's left, choice lists with live counts, yes/no features. Pick your columns, sort any of them, switch between metric and imperial.</p>
-            </li>
-            <li>
-              <h3>Keep five</h3>
-              <p>Star the cars that fit. Rank them, write notes, and compare them side by side with the best figure in every row marked.</p>
-            </li>
-            <li>
-              <h3>Buy the one priced well</h3>
-              <p>Open ready-made searches on the marketplaces of your region, save the listings you like, and see which one is priced best for its age and mileage.</p>
-            </li>
+      <section class="lz-sec">
+        <div class="lp-in lz-way">
+          <div>
+            <h2>From the table to the keys</h2>
+            <p class="lz-lead">For the week you decide. Each step is there when you need it, and most of it works without an account.</p>
+            <p class="bw-cta"><a class="ui-btn primary lg" href="#auth/signup" anvil:name="signup_link">Create a free account</a><a class="ui-btn lg" href="#paste">Check an ad now</a></p>
+          </div>
+          <ol class="lz-steps">
+            <li><h3>Pick five</h3><p>44 filters, any column sorted, five kept. See them to the same scale, what each costs over five years, how each does in winter. Two people can rate them apart and see where they agree.</p></li>
+            <li><h3>Paste the ads you find</h3><p>The address and the text are enough: car, year, price, distance, warning signs, and what to ask. CarChoice never opens the page itself.</p></li>
+            <li><h3>See if the price is fair</h3><p>From three ads of one model you get a verdict, with every ad and every adjustment behind it. Below that it says "Not enough data".</p></li>
+            <li><h3>Go and look</h3><p>A checklist for the visit that works without a signal, with what owners of that model year reported to NHTSA.</p></li>
+            <li><h3>Make the offer</h3><p>An opening number, a number to walk away at, and reasons you can show. Polite, printed if you like.</p></li>
           </ol>
         </div>
       </section>
 
-      <section class="lp-section">
-        <div class="lp-in">
-          <h2>Made for people who read spec sheets for fun</h2>
-          <div class="lp-feats">
-            <div class="lp-feature"><i class="ic ic-sliders"></i><h3>Every spec in one table</h3><p>Sortable columns, a median row for whatever you've filtered, compact rows for big screens.</p></div>
-            <div class="lp-feature"><i class="ic ic-link"></i><h3>Searches you can share</h3><p>The address holds your filters. Copy it, or save the search under a name and come back to it.</p></div>
-            <div class="lp-feature"><i class="ic ic-star"></i><h3>Your five, ranked</h3><p>Notes per car, a side-by-side comparison, and buttons that open the right searches for each one.</p></div>
-            <div class="lp-feature"><i class="ic ic-book"></i><h3>Listings out of your bookmarks</h3><p>Paste the links you find with price, year and mileage. Mark them watching, contacted, seen or bought.</p></div>
-            <div class="lp-feature"><i class="ic ic-tag"></i><h3>A fair-price check</h3><p>Listings of the same model are put on the same footing for age and mileage, so the bargain stands out.</p></div>
-            <div class="lp-feature"><i class="ic ic-database"></i><h3>Built to grow</h3><p>New official data comes in as a spreadsheet; any new measurement becomes a filter and a column on its own.</p></div>
+      <section class="lz-sec lz-tint">
+        <div class="lp-in lz-ex">
+          <div>
+            <h2>A price you can check yourself</h2>
+            <p class="lz-lead">Three ads for the same model, brought to the same year and distance. The cheapest ad isn't always the cheapest car.</p>
+            <p class="muted small">An example with made-up ads, worked out by the real rule: 12% of the value per year, 3% per 10,000 km.</p>
+            <p class="bw-links"><a href="/good-price">Popular models, one page each</a></p>
+          </div>
+          <table class="lz-table">
+            <thead><tr><th scope="col">Ad</th><th scope="col" class="num">Asks</th><th scope="col" class="num">Same year</th><th scope="col" class="num">Same distance</th><th scope="col" class="num">On par</th></tr></thead>
+            <tbody>
+              <tr class="is-best"><th scope="row">2022, 40,000 km</th><td class="num">$27,900</td><td class="num">this one</td><td class="num">this one</td><td class="num"><b>$27,900</b></td></tr>
+              <tr><th scope="row">2021, 65,000 km</th><td class="num">$25,900</td><td class="num">+$3,530</td><td class="num">+$2,210</td><td class="num"><b>$31,640</b></td></tr>
+              <tr><th scope="row">2023, 30,000 km</th><td class="num">$33,500</td><td class="num">-$4,020</td><td class="num">-$880</td><td class="num"><b>$28,600</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lz-sec">
+        <div class="lp-in lz-free">
+          <div>
+            <h2>What it costs</h2>
+            <anvil-component type="Label" name="price_line" prop:text="Everything is free right now." prop:role='["lz-price"]'></anvil-component>
+            <anvil-component type="Label" name="price_more" prop:text="No ads, no cut from any sale." prop:role='["fine-print"]'></anvil-component>
+          </div>
+          <div class="lz-lists">
+            <div><h3>Free for everyone</h3><ul><li>All models, filters, your five and compare</li><li>Price check with every ad behind it, scam signs, deal check</li><li>Recalls, complaints, the inspection checklist</li><li>Five-year costs, winter score, electric range in winter</li><li>One negotiation sheet, one round of rating together</li></ul></div>
+            <div><h3>In the buying kit</h3><ul><li>A negotiation sheet for every ad you save</li><li>As many rounds of rating together as you like</li></ul></div>
           </div>
         </div>
       </section>
 
-      <section class="lp-section lp-data">
-        <div class="lp-in lp-data-in">
+      <section class="lz-sec lz-tint">
+        <div class="lp-in lz-way">
           <div>
             <h2>Where the numbers come from</h2>
-            <p>The starter data covers current models from more than 50 brands, compiled from manufacturers' published specifications for a typical trim. Treat each figure as a starting point and confirm it with the maker before you buy.</p>
-            <p>Official sources are being added: government fuel-economy datasets, manufacturers' spec sheets and annual catalogues. Prices are approximate US starting prices; Europe-only models are converted from euros.</p>
+            <p>Specs are compiled from what makers publish, for a typical trim: a starting point to confirm with the maker. Prices are approximate US starting prices; Europe-only models are converted from euros.</p>
+            <p>Recalls and complaints come live from <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">NHTSA</a>. Winter range uses published tests by <a href="https://www.caa.ca/news/caa-conducts-road-test-of-ev-range-charge-in-winter-conditions/" target="_blank" rel="noopener">CAA</a>, <a href="https://www.naf.no/elbil/elprix-nytt/elprix-vinter-2026-rekkeviddetest" target="_blank" rel="noopener">NAF</a> and <a href="https://www.recurrentauto.com/research/winter-ev-range-loss" target="_blank" rel="noopener">Recurrent</a>.</p>
           </div>
-          <dl class="lp-facts">
-            <div><dt>Filters</dt><dd>44</dd></div>
-            <div><dt>Regions with marketplaces</dt><dd>6</dd></div>
-            <div><dt>Brands in the directory</dt><dd>76</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="lp-section">
-        <div class="lp-in">
-          <h2>Questions</h2>
-          <div class="lp-faq">
-            <details><summary>Is it free?</summary><p>Yes. Exploring needs no account. A free account keeps your five, your saved searches and the listings you find, on any device.</p></details>
+          <div class="lz-faq">
             <details><summary>Does CarChoice sell cars?</summary><p>No. It points you to the marketplaces where people sell them. No listing is paid to appear, and CarChoice takes no cut.</p></details>
-            <details><summary>How accurate are the specs?</summary><p>They are approximate figures for a typical trim, gathered from what manufacturers publish. Trims, model years and markets differ, so check the maker's spec sheet for the exact car you buy.</p></details>
-            <details><summary>Which countries does it work in?</summary><p>The catalogue covers cars sold in North America, Europe, the UK, Australia and Asia. Ready-made searches cover marketplaces in the US, Canada, the UK, Europe, the Baltics and Australia.</p></details>
-            <details><summary>What does the price check do?</summary><p>For each model, it puts the listings you saved on the same footing (about 12% of value per year of age and 3% per 10,000 km) and compares them with each other. It helps you spot the well-priced one among those you found; it isn't a valuation.</p></details>
-            <details><summary>A car or a figure is missing. Can I tell you?</summary><p>Please do, with Submit feedback at the bottom of the page. Published data you can point to (a brochure, a spec sheet, a dataset) is the most useful.</p></details>
-          </div>
-        </div>
-      </section>
-
-      <section class="lp-section">
-        <div class="lp-in">
-          <div class="lp-band">
-            <div><h2>Start with the whole market</h2><p>Open the table, set three filters, and see what's left.</p></div>
-            <a class="ui-btn lg lp-band-btn" href="#explore">Open Explore</a>
+            <details><summary>What does the price check do, and what doesn't it?</summary><p>It puts the ads you saved for one model on the same year and distance and compares them with each other. It needs three. It knows nothing about trim, condition or your city, so it is a guide among the ads you found, not a valuation.</p></details>
+            <details><summary>Can it watch an ad for me?</summary><p>No. Marketplaces don't allow programs to read their ads. It keeps the history and reminds you; you open the ad and tap what you saw.</p></details>
+            <details><summary>Who sees what I save?</summary><p>Only you. If at least eight ads from four people exist for one model, their middle price is shown as one anonymous number, without links, notes or names.</p></details>
+            <details><summary>Which countries does it work in?</summary><p>The table covers cars sold in North America, Europe, the UK, Australia and Asia. Ready-made searches cover the US, Canada, the UK, Europe, the Baltics and Australia. Recalls are US records.</p></details>
+            <details><summary>A car or a figure is missing. Can I tell you?</summary><p>Please do, with Submit feedback at the bottom of the page. Published data you can point to is the most useful.</p></details>
           </div>
         </div>
       </section>

@@ -3,7 +3,7 @@ from anvil import *
 from ._anvil_designer import PickCardTemplate
 from ... import fmt, router, state
 
-VERDICT_ROLE = {"Good price": "badge-good", "Fair price": "badge-brand", "Pricey": "badge-warn"}
+VERDICT_ROLE = {"Good price": "badge-good", "Fair price": "badge-brand", "Pricey": "badge-warn", "Not enough data": "badge-plain"}
 
 
 class PickCard(PickCardTemplate):
@@ -33,7 +33,8 @@ class PickCard(PickCardTemplate):
         self.listings_text.text = state.plural(n, "saved listing") if n else "No listings saved yet"
         state.set_attr(self.listings_link, "href", router.href("listings", it["id"]))
         if best:
-            self.best_badge.text = "Best: %s, %s" % (fmt.money(best["price"], best["currency"]), best["verdict"].lower())
+            self.best_badge.text = ("Lowest on par: %s, not enough data yet" % fmt.money(best["price"], best["currency"])) if best["verdict"] == "Not enough data" else \
+                "Best: %s, %s" % (fmt.money(best["price"], best["currency"]), best["verdict"].lower())
             self.best_badge.role = ["badge", VERDICT_ROLE.get(best["verdict"], "badge-brand")]
         self.best_badge.visible = bool(best)
         self.up_button.enabled = it["rank"] > 1

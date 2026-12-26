@@ -41,6 +41,17 @@
           <anvil-component type="CarChoice.Components.SafetyCard" name="safety_card"></anvil-component>
         </div>
 
+        <div class="bw-facts">
+          <anvil-component type="CarChoice.Components.WinterCard" name="winter_card"></anvil-component>
+          <anvil-component type="CarChoice.Components.RangeCard" name="range_card"></anvil-component>
+          <section class="bw-fact" aria-label="Inspection day">
+            <h2>Going to see one?</h2>
+            <p>A checklist for the visit, with what owners of that model year reported to NHTSA. It works without a signal once it's open.</p>
+            <div class="bw-year"><label class="ui-field"><span>Model year</span><anvil-component type="DropDown" name="year_dd"></anvil-component></label>
+            <anvil-component type="Button" name="inspect_button" prop:text="Open the checklist" prop:role='["btn", "ic-check"]'></anvil-component></div>
+          </section>
+        </div>
+
         <div class="cr-grid">
           <div class="cr-main">
             <div class="cr-units">

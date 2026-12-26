@@ -1,0 +1,14 @@
+---
+custom_component: true
+---
+<section class="bw-fact" aria-label="Winter score">
+  <h2>Winter score</h2>
+  <p class="bw-score"><anvil-component type="Label" name="score" prop:role='["bw-huge"]'></anvil-component><span anvil:name="of">of 10</span></p>
+  <anvil-component type="Label" name="say" prop:role='["bw-say"]'></anvil-component>
+  <div anvil:name="parts_box">
+    <anvil-component type="RepeatingPanel" name="parts_panel" prop:item_template="CarChoice.Items.AdLine" prop:role='["bw-lines"]'></anvil-component>
+    <label class="ui-field bw-quote"><span>Your quote for four winter tyres, CA$</span><anvil-component type="TextBox" name="quote_box" prop:placeholder="our estimate is used"></anvil-component></label>
+  </div>
+  <anvil-component type="Label" name="formula" prop:role='["fine-print"]'></anvil-component>
+  <p class="fine-line"><anvil-component type="Label" name="law"></anvil-component> <a target="_blank" rel="noopener" href="https://saaq.gouv.qc.ca/en/" anvil:name="law_link">SAAQ</a></p>
+</section>

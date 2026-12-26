@@ -12,6 +12,8 @@
             <button type="button" anvil:name="u_imperial" anvil:on-dom:click="self.units_click" data-u="imperial">Imperial</button>
           </div>
           <anvil-component type="CheckBox" name="diff_box" prop:text="Only rows that differ"></anvil-component>
+          <a class="ui-btn sm" href="#couple"><i class="ic ic-users"></i>Rate together</a>
+          <a class="ui-btn sm" href="#cost"><i class="ic ic-tag"></i>Costs as bars</a>
           <anvil-component type="Button" name="cost_button" prop:text="Cost assumptions" prop:role='["btn", "btn-sm", "ic-sliders"]'></anvil-component>
         </div>
       </div>
@@ -21,6 +23,11 @@
         <p>Star cars on Explore (up to five), then compare them here row by row.</p>
         <a class="ui-btn primary" href="#explore">Open Explore</a>
       </div>
+      <section class="cm-sizes" anvil:name="sizes_box">
+        <h2>To the same scale</h2>
+        <p class="small muted">Drawn from real length, height and ground clearance. One line every metre. The outline is a plain body type, not the maker's design.</p>
+        <div class="cz-row" anvil:dom-node="sizes"></div>
+      </section>
       <div class="cm-scroll" anvil:name="table_box" tabindex="0" role="region" aria-label="Comparison table">
         <div class="cm-table" role="table" aria-label="Your cars side by side" anvil:name="table">
           <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="CarChoice.Items.CompareRow" prop:role='["cm-rows"]'></anvil-component>
