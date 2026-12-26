@@ -12,7 +12,7 @@ import re
 
 import anvil.server
 import anvil.users
-from anvil.tables import app_tables
+from anvil.tables import TransactionConflict, app_tables
 
 
 def now():
@@ -78,12 +78,20 @@ def name_of(user):
     return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()
 
 
+def public_name(user, neutral="Your partner"):
+    """A name other people may see: only what the person typed, never made from their email address."""
+    n = (user["display_name"] or "").strip() if user is not None else ""
+    return neutral if not n or "@" in n else n
+
+
 def row_by_id(table, row_id):
     """get_by_id that returns None for a missing or malformed id (ids come from the browser)."""
     if not isinstance(row_id, str) or not row_id:
         return None
     try:
         return table.get_by_id(row_id)
+    except TransactionConflict:  # two people saving at once: the transaction must run again
+        raise
     except Exception:
         return None
 
