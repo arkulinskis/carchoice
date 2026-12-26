@@ -8,7 +8,7 @@
           <label class="ui-field"><span>Address of the ad</span><anvil-component type="TextBox" name="url_box" prop:placeholder="https://..."></anvil-component></label>
           <label class="ui-field"><span>Text of the ad <em>(select all on the page, copy, paste here)</em></span><anvil-component type="TextArea" name="text_box" prop:height="220" prop:placeholder="2021 Toyota RAV4 XLE, 61,000 km, $29,500, private sale..."></anvil-component></label>
           <anvil-component type="Label" name="message" prop:role='["msg-error"]'></anvil-component>
-          <anvil-component type="Button" name="read_button" prop:text="Read it" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component>
+          <div class="bw-cta"><anvil-component type="Button" name="read_button" prop:text="Read it" prop:role='["btn", "btn-primary", "btn-lg"]'></anvil-component><anvil-component type="Button" name="example_button" prop:text="Try it with a made-up ad" prop:role='["textbtn"]'></anvil-component></div>
         </section>
         <div class="bw-out">
           <div class="bw-wait" anvil:name="wait">

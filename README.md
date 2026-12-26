@@ -72,6 +72,16 @@ Canada, UK, Europe, Baltics and Australia, plus a "before you pay" checklist).
 2024-2026; Europe-only prices converted from euros, ranges WLTP there). The app says so on the car page, landing, footer
 and in the Terms. Official data replaces it through imports.
 
+**The buying week** (December 2026)
+- Landing: shape a car without a brand (length, height, clearance, driven wheels), watch the number of real models fall, open exactly those in Explore.
+- `#home` for members: the one next step for their five. `#paste`: address and text of an ad, read without ever opening the page. `#listings`: fair price from
+  three ads of a model up, "See the ads behind it", "Look again" with a price history. `#inspect/...`: the checklist for the visit, works without a connection,
+  photos stay on the device. `#sheet/<listing>`: opening offer, walk-away price, reasons, print. `#couple/<token>`: two people rate the five apart; the second
+  needs no account. `#cost`: five-year cost of the five, one bar per car, with a range. Car page: winter score and electric winter range, both with formula and sources.
+- `/good-price` and 16 public pages under it: rule, worked figures and checks per popular model and year; no invented market prices.
+- One payment, $9 (`server_code/lifetime_config.py`): more negotiation sheets and more rounds of rating together. The first of each is free, everything else stays free.
+  Off until a Stripe key is in Secrets.
+
 ## Setting it up in Anvil (once)
 
 1. Anvil editor: **Create app → Clone from GitHub**, paste `https://github.com/arkulinskis/carchoice`.
@@ -113,11 +123,11 @@ git push origin master                   # deploy
 client_code/    startup.py, router.py, state.py, auth.py, legal.py, catalog.py (catalogue cache), picks.py (the five),
                 prefs.py, queries.py (marketplace searches), fmt.py (units/money)
                 Layouts/Shell, Pages/* (Landing, Explore, Car, Compare, Picks, Listings, Searches, Brands, Markets, Auth,
-                Profile, Admin), AdminTabs/* (Data, Cars, Fields, Markets, Sources), Components/Explorer + HeroDemo,
+                Profile, Admin), AdminTabs/* (Data, Cars, Fields, Markets, Sources), Components/Explorer + Shaper,
                 Items/*, Dialogs/*
 server_code/    Cars.py (catalogue, car, compare, brands), Shortlist.py, Searches.py, Listings.py (+ price check),
                 Markets.py, CarAdmin.py, Importer.py (CSV), Seed.py (fields, brands, marketplaces, sources), SeedCars.py
                 (starter CSV), DemoData.py, Admin.py, Accounts.py, Feedback.py, common.py, SchemaCheck.py, legal_server.py
-theme/assets/   cc-explore.js (filter table engine), cc-hero.js (landing example), app.css, app-kit.js, theme.css, icons
+theme/assets/   cc-explore.js (filter table engine), cc-shape.js (car drawn from numbers: 3D shaper, silhouettes), cc-kit.js (offline copy, photos on the device), app.css, app-kit.js, theme.css, icons
 tools/          check.py, assets.py, ui_test.py + ui/ (flow, phone, admin, a11y, design, seed), testing/test_server.py
 ```

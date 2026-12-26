@@ -274,6 +274,8 @@ assert ins["key"] == "l:" + one["id"] and ins["nhtsa"]["complaints"] == 142 and 
 ok(call("save_inspection", ins["key"], {"name": "x", "year": 2022, "ticks": {"rust": {"s": "bad", "n": "left door", "c": 600, "t": 5}, "oil": {"s": "ok", "t": 5}}}))
 s2 = ok(call("save_inspection", ins["key"], {"ticks": {"rust": {"s": "ok", "t": 2}, "tread": {"s": "bad", "c": 500, "t": 9}, "zz": {"s": "evil"}}}))
 assert s2["data"]["ticks"]["rust"]["s"] == "bad" and s2["summary"]["bad"] == 2 and "zz" not in s2["data"]["ticks"], "the newest answer wins"
+ok(call("save_inspection", ins["key"], {"ticks": {}, "note": "new", "note_t": 20}))
+assert ok(call("save_inspection", ins["key"], {"ticks": {}, "note": "old, from a phone that was offline", "note_t": 10}))["data"]["note"] == "new"
 assert call("get_home")["step"] == "offer"
 sh = ok(call("save_sheet", one["id"], {"room": "5"}))["sheet"]
 assert sh["repairs"] == 1100 and sh["plan"]["open"] <= sh["plan"]["walk"] <= one["price"] and any("blisters" in x for x in sh["reasons"])
@@ -299,7 +301,14 @@ ok(call("couple_rate", tok, {i: {"stars": 5 - n, "note": "secret"} for n, i in e
 as_user(None)
 v = ok(call("couple_get", tok))
 assert v["side"] == "b" and v["results"] is None and v["mine"] == {} and "secret" not in json.dumps(v), "nothing leaks before both are done"
-v = ok(call("couple_rate", tok, {i: {"stars": 3, "no": n == 0} for n, i in enumerate(ids_)}, "Kim", True))
+KEY = "kim-browser-key-123456"
+ok(call("couple_rate", tok, {ids_[0]: {"stars": 1, "note": "half way"}}, "Kim", False, KEY))
+assert ok(call("couple_get", tok, KEY))["mine"][ids_[0]]["stars"] == 1, "the same browser gets its answers back"
+for k in (None, "another-browser-key-1"):   # the owner opening the link signed out
+    v = ok(call("couple_get", tok, k))
+    assert v["mine"] == {} and "half way" not in json.dumps(v) and "_k" not in json.dumps(v), "the link alone shows no answers"
+    bad(call("couple_rate", tok, {}, "", False, k), "another browser can't overwrite them")
+v = ok(call("couple_rate", tok, {i: {"stars": 3, "no": n == 0} for n, i in enumerate(ids_)}, "Kim", True, KEY))
 assert v["both"] and v["results"][-1]["id"] == ids_[0] and v["b_name"] == "Kim"
 bad(call("couple_rate", tok, {}, "", False), "finished answers stay")
 bad(call("couple_get", "x" * 24))

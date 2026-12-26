@@ -1,3 +1,5 @@
+import random
+
 import anvil.server
 from anvil import *
 from anvil.js import window
@@ -57,8 +59,17 @@ class Couple(CoupleTemplate):
             router.go("couple", r["token"])
 
     # ---- one round
+    def _key(self):
+        """This browser's own key for this link: without it nobody gets the typed answers back, not even with the link."""
+        name = "couple." + self.token
+        k = state.store_get(name)
+        if not k:
+            k = "".join(random.choice("abcdefghijkmnpqrstuvwxyz23456789") for _ in range(24))
+            state.store_set(name, k)
+        return k
+
     def _load(self):
-        r = anvil.server.call("couple_get", self.token)
+        r = anvil.server.call("couple_get", self.token, self._key())
         if not r.get("ok"):
             self.title.text, self.lead.text = "This link has ended", "The person who made it closed it, or it was typed wrong. Ask them for a new one."
             self.gone_box.visible = True
@@ -104,14 +115,14 @@ class Couple(CoupleTemplate):
 
     def _rated(self, **event_args):
         self._count()
-        r = anvil.server.call_s("couple_rate", self.token, self.mine, self.my_name.text or "")
+        r = anvil.server.call_s("couple_rate", self.token, self.mine, self.my_name.text or "", False, self._key())
         self.saved.text = "Saved" if r.get("ok") else (r.get("error") or "Not saved")
 
     @handle("finish_button", "click")
     def finish_button_click(self, **event_args):
         if not confirm("After this your answers can't be changed: that keeps it fair.", title="Finish your side?", buttons=[("Not yet", False), ("I'm done", True)], role="app-dialog"):
             return
-        r = state.call("couple_rate", self.token, self.mine, self.my_name.text or "", True)
+        r = state.call("couple_rate", self.token, self.mine, self.my_name.text or "", True, self._key())
         if r:
             self._draw(r)
             window.scrollTo(0, 0)

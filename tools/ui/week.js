@@ -117,7 +117,7 @@
       $$('.bw-rate').forEach((c, k) => c.querySelector('[data-n="' + stars[k % stars.length] + '"]').click());
       const done = await until(() => { const b = btn(/^I'm done$/); return b && !b.disabled && b; }, 'I am done');
       await sleep(1200); done.click();
-      const sure = await until(() => $$('.modal-content button, .app-dialog button').find((b) => vis(b) && /^I'm done$/.test(b.textContent.trim())), 'the question');
+      const sure = await until(() => $$('.anvil-role-app-dialog button').find((b) => vis(b) && /^I'm done$/.test(b.textContent.trim())), 'the question');
       await sleep(500); sure.click();
     }
     await rate([5, 2, 4]);
@@ -133,7 +133,7 @@
     say('PASSED');
     return { ok: true, log: log };
   } catch (e) {
-    say(String(e && e.message || e) + ' @ ' + location.hash.slice(0, 40) + ' :: ' + text('.anvil-role-toast, .modal-content').slice(0, 160));
+    say(String(e && e.message || e) + ' @ ' + location.hash.slice(0, 40) + ' :: ' + text('.anvil-role-toast, .anvil-role-app-dialog').slice(0, 160));
     return { ok: false, log: log };
   }
 })();

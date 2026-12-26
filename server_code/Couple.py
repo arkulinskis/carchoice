@@ -1,8 +1,10 @@
 """Two people rate the same five cars apart, then see where they agree. The second person comes by link, without an account.
 
 Neither side can see the other's answers, or even how many were given, until BOTH have finished. The owner can end the
-link at any time; it then shows nothing. Names are typed by the people themselves, never made from an email address.
+link at any time; it then shows nothing. The link alone never gives back what the second person typed: that needs the key their
+own browser made (kept as a hash in b_ratings["_k"]), so the owner can't peek by opening the link signed out. Names are typed by the people themselves, never made from an email address.
 """
+import hashlib
 import json
 import secrets
 
@@ -40,6 +42,16 @@ def _side(row, me):
     return "a" if me is not None and row["user"] == me else "b"
 
 
+def _hash(key):
+    return hashlib.sha256(key.encode()).hexdigest() if isinstance(key, str) and 10 <= len(key) <= 80 else ""
+
+
+def _same_device(row, key):
+    """Is this the browser the second person started in? Nobody started yet: yes."""
+    k = (row["b_ratings"] or {}).get("_k")
+    return not k or secrets.compare_digest(k, _hash(key))
+
+
 def _results(row, cars):
     a, b = row["a_ratings"] or {}, row["b_ratings"] or {}
     out: list = []
@@ -56,13 +68,15 @@ def _results(row, cars):
     return out
 
 
-def _view(row, me):
+def _view(row, me, key=None):
     side, cars = _side(row, me), _cars(row)
     done = bool(row["a_done"] and row["b_done"])
-    mine = row[side + "_ratings"] or {}
+    mine = {k: v for k, v in (row[side + "_ratings"] or {}).items() if k != "_k"}
+    if side == "b" and not _same_device(row, key):
+        mine = {}
     return {"side": side, "cars": cars, "a_name": row["a_name"] or "Your partner", "b_name": row["b_name"] or "Your partner", "wishes": WISHES,
             "my_done": bool(row[side + "_done"]), "other_done": bool(row[("b" if side == "a" else "a") + "_done"]), "both": done,
-            "mine": mine if side == "a" or not row["b_done"] or done else {}, "results": _results(row, cars) if done else None,
+            "mine": mine, "results": _results(row, cars) if done else None,
             "token": row["token"], "owner": side == "a"}
 
 
@@ -98,16 +112,16 @@ def couple_mine():
 
 
 @anvil.server.callable
-def couple_get(token):
+def couple_get(token, key=None):
     row = _by_token(token)
     if row is None or row["ended"]:
         return C.fail("This link has ended or was never there. Ask for a new one.")
-    return C.ok(**_view(row, C.me()))
+    return C.ok(**_view(row, C.me(), key))
 
 
 @anvil.server.callable
 @tables.in_transaction
-def couple_rate(token, ratings, name="", finish=False):
+def couple_rate(token, ratings, name="", finish=False, key=None):
     """Save one side's answers. finish=True closes that side: after that nothing can be changed, so nobody rates twice."""
     row = _by_token(token)
     if row is None or row["ended"]:
@@ -116,6 +130,8 @@ def couple_rate(token, ratings, name="", finish=False):
     side = _side(row, me)
     if row[side + "_done"]:
         return C.fail("These answers are finished. They can't be changed any more.")
+    if side == "b" and not _same_device(row, key):
+        return C.fail("Someone is already answering with this link in another browser. Carry on there, or ask for a new link.")
     if not isinstance(ratings, dict) or len(json.dumps(ratings)) > 12000:
         return C.fail("Those answers didn't make sense.")
     ids = (row["cars"] or {}).get("ids") or []
@@ -126,6 +142,8 @@ def couple_rate(token, ratings, name="", finish=False):
             s = x.get("stars")
             clean[i] = {"stars": int(s) if isinstance(s, (int, float)) and 1 <= s <= 5 else 0, "no": bool(x.get("no")),
                         "likes": [w for w in WISHES if w in (x.get("likes") or [])], "note": C.text(x.get("note"), 200)}
+    if side == "b" and _hash(key):
+        clean["_k"] = _hash(key)
     here = [c["id"] for c in _cars(row)]
     if finish and any(not clean.get(i, {}).get("stars") for i in here):
         return C.fail("Give every car some stars first, also the ones you don't like.")
@@ -135,7 +153,7 @@ def couple_rate(token, ratings, name="", finish=False):
     if finish:
         vals[side + "_done"] = True
     row.update(**vals)
-    return C.ok(**_view(row, me))
+    return C.ok(**_view(row, me, key))
 
 
 @anvil.server.callable(require_user=True)

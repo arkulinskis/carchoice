@@ -165,7 +165,11 @@ def save_inspection(key, data):
     else:
         row = app_tables.inspections.add_row(user=me, key=key, listing=listing, car=car, created=C.now())
     year = data.get("year")
-    out = {"ticks": ticks, "note": C.text(data.get("note"), 1500, multiline=True)}
+    was = (row["data"] or {}) if mine else {}
+    nt = data.get("note_t") if isinstance(data.get("note_t"), (int, float)) else 0
+    out = {"ticks": ticks, "note": C.text(data.get("note"), 1500, multiline=True), "note_t": nt}
+    if (was.get("note_t") or 0) > nt:   # a phone that was offline must not put an older note back
+        out["note"], out["note_t"] = was.get("note") or "", was["note_t"]
     row.update(data=out, name=C.text(data.get("name"), 120), year=int(year) if isinstance(year, (int, float)) and 1900 < year < 2100 else None,
                updated=C.now())
     return C.ok(data=out, summary=checklist.summary(ticks))

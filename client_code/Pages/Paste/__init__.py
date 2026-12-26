@@ -7,6 +7,10 @@ from ._anvil_designer import PasteTemplate
 from ... import catalog, fmt, prefs, router, state
 
 DRAFT = "paste"
+EXAMPLE = """2020 Mazda CX-5 GS AWD
+Asking $21,900 CAD, 74,000 km
+Private sale. I am out of town, so I need a deposit to hold the car until Friday.
+First come, first served."""
 
 
 class Paste(PasteTemplate):
@@ -39,6 +43,11 @@ class Paste(PasteTemplate):
 
     @handle("read_button", "click")
     def read_button_click(self, **event_args):
+        self._read()
+
+    @handle("example_button", "click")
+    def example_button_click(self, **event_args):
+        self.url_box.text, self.text_box.text = "", EXAMPLE
         self._read()
 
     def _read(self):

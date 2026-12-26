@@ -131,7 +131,7 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   the raw JS object can't be json.dumps'ed.
 - **The five**: `picks.py` - members on the server (`Shortlist.py`, max 5, rank, note), visitors in localStorage `cc.picks`;
   `router.after_sign_in` calls `picks.merge_guest()`. Full -> `Dialogs/FullPicks` (swap one).
-- **Price check** (`Listings.score`): per (car, currency) group of 2+ listings with price + year; equivalent price at the group's
+- **Price check** (`Listings.score`): per (car, currency) group of 3+ listings (`MIN_COMPARE`; below it "Not enough data") with price + year; equivalent price at the group's
   median year/km (x0.88 per year, 3% per 10,000 km); ratio to the median: <=0.93 Good, >=1.07 Pricey. Shown with its assumptions.
 - **Marketplace searches** (`queries.py`): `search_url` with `{q}` opens the site's own search (Facebook, eBay), otherwise a Google
   `site:` search. Region default from browser language/time zone, saved in prefs.
@@ -145,6 +145,16 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   per session) -> api.nhtsa.gov models list (name match), recallsByVehicle (400 = nothing on record), complaintsByVehicle;
   cached 7 days in table `nhtsa_cache` (works without it). NHTSA recall dates are DAY/month/year. `Components/SafetyCard`
   loads on show with call_s; default year = this year - 2. Items `SafetyTop`, `RecallRow` (a `<details>`).
+- **The buying week** (New Dawn, 2026-12-26). Shared maths in `client_code/carmath.py` (cost, winter score, winter range, offer) and `client_code/checklist.py`
+  (inspection points with sources; `PROBLEMS` = how a point is named once it is a problem): both are imported by the server too, no browser code in them.
+  `Buying.py` = next step for `#home`, inspections, sheet; `Couple.py` = rating together (the second person's half-done answers come back only to the browser
+  that typed them, key hash in `b_ratings["_k"]`); `AdReader.py` = reads pasted text, NEVER fetch the address (marketplace terms); `PricePages.py` = public
+  `/good-price` pages, only the app's own rule and numbers.
+- **cc-shape.js**: `CC.shaper` (landing), `CC.carStage` (home), `CC.silhouettes` (home, compare); no brand, no copied shape. It needs nd-stage.js before it.
+- **cc-kit.js**: `CC.offline.save()` copies page + runtime + theme into Cache Storage box "v0", which Anvil's service worker answers from. A module that the
+  checklist needs must be imported at start-up. `CC.photos` = IndexedDB on the device only: never add an upload without telling the person.
+- **App Server wraps named elements in `<anvil-dropzone>`**: `.parent > .child` does not match there. Use descendant selectors for bw-/cz-/lz- rules.
+- **Money**: `lifetime_config.PRICE` whole dollars; gate off without a Stripe key. Never lock recalls, scam signs, "Not enough data" or the checklist.
 - **Deal check** (2026-11-20): `Dialogs/DealCheck` from `Items/ListingRow`; `Listings.save_deal(listing_id, data|None)`
   (owner only, `clean_deal` whitelists money lines + `DEAL_FLAGS`); stored in optional column `listings.deal`
   (simpleObject) read with `deal_of(r)` so the live app works before the schema is accepted.

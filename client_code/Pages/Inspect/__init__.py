@@ -99,8 +99,10 @@ class Inspect(InspectTemplate):
             for k, t in (kept.get("ticks") or {}).items():   # what was ticked here and not sent yet
                 if k not in ticks or (t.get("t") or 0) >= (ticks[k].get("t") or 0):
                     ticks[k] = t
+            saved = r.get("saved") or {}
+            newest = kept if (kept.get("note_t") or 0) >= (saved.get("note_t") or 0) and kept.get("note") is not None else saved
             self.d = {"key": r["key"], "name": r["name"], "year": r["year"], "nhtsa": r["nhtsa"] if r["nhtsa"]["state"] != "down" or not kept else kept["nhtsa"],
-                      "ticks": ticks, "currency": r.get("currency") or "USD", "note": (r.get("saved") or {}).get("note") or kept.get("note") or "", "sent": kept.get("sent", True)}
+                      "ticks": ticks, "currency": r.get("currency") or "USD", "note": newest.get("note") or "", "note_t": newest.get("note_t") or 0, "sent": kept.get("sent", True)}
             idx = _load(INDEX, {})
             idx[r["key"]] = self.args
             state.store_set(INDEX, json.dumps(idx))
@@ -178,7 +180,7 @@ class Inspect(InspectTemplate):
     @handle("note_box", "change")
     def note_box_change(self, **event_args):
         """Kept while typing: a phone that is locked or closed mid-sentence loses nothing."""
-        self.d["note"], self.d["sent"] = self.note_box.text or "", False
+        self.d["note"], self.d["note_t"], self.d["sent"] = self.note_box.text or "", float(window.Date.now()), False
         self._keep()
         self._soon()
 
@@ -195,7 +197,7 @@ class Inspect(InspectTemplate):
         ticks = {k: t for k, t in self.d["ticks"].items() if t.get("t")}
         was = json.dumps(ticks)
         try:
-            r = anvil.server.call_s("save_inspection", self.d["key"], {"ticks": ticks, "note": self.d.get("note"), "name": self.d["name"], "year": self.d["year"]})
+            r = anvil.server.call_s("save_inspection", self.d["key"], {"ticks": ticks, "note": self.d.get("note"), "note_t": self.d.get("note_t") or 0, "name": self.d["name"], "year": self.d["year"]})
         except anvil.server.AppOfflineError:
             self._draw_net()
             return
