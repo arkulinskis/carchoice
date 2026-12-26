@@ -27,14 +27,14 @@
     type(inputs()[0], 'admin@example.com'); type(inputs()[1], pw);
     $$('.anvil-role-btn-block button').find((b) => /Sign in/.test(b.textContent)).click();
     await sleep(3000);
-    if (location.hash !== '#explore') {  // no account yet in this local database: create it
+    if (location.hash.indexOf('#auth') === 0) {  // no account yet in this local database: create it
       $$('.ui-seg button').find((b) => /Create account/.test(b.textContent)).click();
       await sleep(500);
       const i = inputs(); type(i[0], 'Local Admin'); type(i[1], 'admin@example.com'); type(i[2], pw);
       const tick = $('.au-card input[type=checkbox]'); if (tick && !tick.checked) tick.click();
       $$('.anvil-role-btn-block button').find((b) => /Create account/.test(b.textContent)).click();
     }
-    await until(() => location.hash === '#explore' && window.UI_READY, 'signed in as admin', 40000);
+    await until(() => location.hash === '#home' && window.UI_READY, 'signed in as admin', 40000);
     await page('#admin/overview', () => $$('.ad-stat').length >= 3);
     ok(/\d/.test($('.ad-stat').textContent), 'overview: the numbers');
     ok($('.anvil-role-avatar button') && (document.querySelector('.ui-menu a[href="#admin"]') || {}).offsetParent !== undefined, 'menu has the Admin link');

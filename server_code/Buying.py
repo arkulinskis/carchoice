@@ -215,7 +215,7 @@ def _problems(me, row):
     out = []
     for k, t in ticks.items():
         if t.get("s") == "bad":
-            out.append({"key": k, "title": checklist.TITLES.get(k) or t.get("l") or "Something else", "note": t.get("n") or "", "cost": t.get("c"),
+            out.append({"key": k, "title": checklist.problem(k, t.get("l")), "note": t.get("n") or "", "cost": t.get("c"),
                         "stop": k in checklist.STOPPERS})
     return out, (checklist.summary(ticks) if x is not None else None)
 
@@ -236,7 +236,7 @@ def _reasons(item, comp, problems, checks, money):
         out.append("It has %s km, more than most of the others." % format(int(item["km"]), ","))
     for p in problems:
         if not p["stop"]:
-            out.append("Found on inspection: %s%s." % (p["title"][0].lower() + p["title"][1:] if p["title"][:1].isalpha() else p["title"],
+            out.append("Found on inspection: %s%s%s." % (p["title"], (", " + p["note"].strip().rstrip(".")) if p["note"].strip() else "",
                                                          (" (about %s to put right, my estimate)" % money(p["cost"])) if p["cost"] else ""))
     w = item["watch"]
     if w["days"] >= 21:

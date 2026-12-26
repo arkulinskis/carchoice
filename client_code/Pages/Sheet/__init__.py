@@ -50,8 +50,8 @@ class Sheet(SheetTemplate):
         li, plan = s["listing"], s["plan"]
         cur = li["currency"]
         money = lambda v: fmt.money(int(round(v)), cur)  # noqa: E731
-        self.title.text = li["title"]
-        self.facts.text = " · ".join(x for x in [li["car_name"], str(li["year"] or ""), fmt.km(li["km"]), li["host"], "asks " + money(li["price"])] if x)
+        self.title.text = "Your offer for the %s" % (li["car_name"] or "car")
+        self.facts.text = " · ".join(x for x in [li["title"], str(li["year"] or ""), fmt.km(li["km"]), li["host"], "asks " + money(li["price"])] if x)
         self.open_n.text, self.walk_n.text = money(plan["open"]), money(plan["walk"])
         self.walk_say.text = "The most this car is worth to you today" + (", held down by your own budget." if plan["capped"] else ". Above it, say thank you and leave.")
         same = plan["open"] >= plan["walk"]
@@ -64,7 +64,7 @@ class Sheet(SheetTemplate):
         self.fees_note.text = ("Tax and fees from your deal check: %s, taken off your budget." % money(s["fees"])) if s["fees"] else "No tax or fees typed yet: the deal check has a line for each."
         stops = [p for p in s["problems"] if p["stop"]]
         self.stop_box.visible = bool(stops)
-        self.stop_box.text = "Before any offer: you marked a problem with %s. Settle that first, or walk away." % " and ".join("\"%s\"" % p["title"] for p in stops)
+        self.stop_box.text = "Before any offer: you marked %s. Settle that first, or walk away." % " and ".join(p["title"] for p in stops)
         why = list(s["reasons"]) + [x.strip() for x in s["extra"].split("\n") if x.strip()]
         self.why_panel.items = [{"left": str(i + 1), "right": w} for i, w in enumerate(why)]
         self.no_why.visible = not why

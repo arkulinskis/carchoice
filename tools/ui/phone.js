@@ -25,7 +25,7 @@
     log.push((w > vw + 1 ? 'WIDE ' : 'ok   ') + hash + ' (' + w + ')');
   }
   try {
-    for (const h of ['#landing', '#auth', '#auth/signup', '#brands', '#markets', '#compare']) await check(h);
+    for (const h of ['#landing', '#auth', '#auth/signup', '#brands', '#markets', '#compare', '#cost', '#paste', '#inspect', '#couple']) await check(h);
     await check('#explore', () => $$('.cx-table tbody tr[data-id]').length > 5);
     const id = $('.cx-table tbody tr[data-id]').getAttribute('data-id');
     // the rail is a sheet on phones: hidden, then full screen when Filters is pressed
@@ -46,8 +46,8 @@
     type(inputs[0], 'Phone Tester'); type(inputs[1], 'phone' + Date.now() + '@example.com'); type(inputs[2], 'Hb-' + Math.random().toString(36).slice(2) + '-Kq7');
     const tick = $('.au-card input[type=checkbox]'); if (tick && !tick.checked) tick.click();
     $$('.anvil-role-btn-block button').find((b) => /Create account/.test(b.textContent)).click();
-    await until(() => location.hash === '#explore' && window.UI_READY, 'signed in', 40000);
-    for (const h of ['#explore', '#picks', '#listings', '#searches', '#compare', '#profile']) await check(h);
+    await until(() => location.hash === '#home' && window.UI_READY, 'signed in', 40000);
+    for (const h of ['#home', '#explore', '#picks', '#couple', '#inspect', '#cost', '#paste', '#listings', '#searches', '#compare', '#profile']) await check(h);
     log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
     return { ok: !bad.length, log: log };
   } catch (e) {

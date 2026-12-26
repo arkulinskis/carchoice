@@ -28,7 +28,7 @@ class Comparables(ComparablesTemplate):
             more = r["need"] - n
             self.say.text = "You have %s of the %s here. From %d on there is a fair price and a verdict: %d more to go." % (state.plural(n, "ad"), name, r["need"], more)
         else:
-            self.verdict.text = "%s: %s" % (sc["verdict"], fmt.money(li["price"], cur))
+            self.verdict.text = "%s at %s" % (sc["verdict"], fmt.money(li["price"], cur))
             gap = li["price"] - sc["fair"]
             self.say.text = "The middle of your %d ads, brought to %s%s, is %s. This one asks %s." % (
                 n, li["year"], (" and " + fmt.km(li["km"])) if li["km"] is not None else "", fmt.money(sc["fair"], cur),

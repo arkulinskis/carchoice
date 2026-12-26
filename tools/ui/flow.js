@@ -42,11 +42,18 @@
   try {
     try { localStorage.removeItem('cc.picks'); localStorage.removeItem('cc.prefs'); localStorage.setItem('cc.units', 'metric'); } catch (e) {}
     // ---- landing
-    await page('#landing', () => $('.lp-hero'), 'landing');
-    ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a sign-up link');
+    await page('#landing', () => $('.lz-hero'), 'landing');
+    ok($('.page-landing a[href="#auth/signup"]'), 'landing: a sign-up link');
     ok($('.ui-header .ui-btn.primary'), 'landing: Create account in the header');
-    await until(() => $('.hd-card:not(.hd-static) tbody tr') || $('.hd-static'), 'the hero example');
-    ok($$('.hd-card tbody tr').length >= 5, 'landing: the live example draws its table');
+    const fits = () => parseInt(($('.cz-count b') || {}).textContent || '0', 10);
+    await until(() => fits() > 0, 'the shaper counts');
+    const len = $('.cz-field input[type=range]'), was = fits();
+    len.value = Number(len.min) + (len.max - len.min) * .25; len.dispatchEvent(new Event('input', { bubbles: true }));
+    await until(() => fits() !== was, 'the count follows the slider');
+    const left = fits();
+    $('.cz-count button').click();
+    await until(() => /^#explore\/.+/.test(location.hash) && window.UI_READY && count() === left, 'Explore with the same cars', 40000);
+    ok(true, 'landing: shaping the car leaves ' + left + ' of ' + was + ', and Explore opens with exactly those');
 
     // ---- Explore as a visitor
     await page('#explore', () => rows().length > 20, 'explore');
@@ -131,7 +138,7 @@
     ok(true, 'your five: a note saves itself');
 
     // ---- two listings for the first car, then the price check
-    for (const [price, year, km] of [['31000', '2022', '40000'], ['26500', '2022', '43000']]) {
+    for (const [price, year, km] of [['31000', '2022', '40000'], ['30500', '2022', '41000'], ['26500', '2022', '43000']]) {
       await click('.pk-card:not(.is-empty) .anvil-role-btn button', 'Add a listing');
       const url = await until(() => $$('.add-listing input[placeholder="https://..."]').find(vis), 'listing dialog');
       type(url, 'https://www.autotrader.ca/a/test-' + price);
@@ -142,9 +149,9 @@
       await until(() => !$$('.add-listing').some(vis), 'listing saved', 20000);
       await sleep(400);
     }
-    await until(() => /2 saved listings/.test(($('.pk-card:not(.is-empty)') || {}).textContent || ''), 'card counts listings');
+    await until(() => /3 saved listings/.test(($('.pk-card:not(.is-empty)') || {}).textContent || ''), 'card counts listings');
     ok(/Best:/.test($('.pk-card:not(.is-empty)').textContent), 'your five: the card shows the best price so far');
-    await page('#listings', () => $$('.ls-row').length === 2, 'listings');
+    await page('#listings', () => $$('.ls-row').length === 3, 'listings');
     const verdicts = $$('.ls-score .anvil-role-badge').filter(vis).map((b) => b.textContent.trim());
     ok(verdicts.includes('Good price'), 'listings: the cheaper one is marked Good price (' + verdicts.join(', ') + ')');
     const dd = $('.ls-row select');

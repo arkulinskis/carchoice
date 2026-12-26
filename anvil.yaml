@@ -981,11 +981,11 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="r2dn2m7" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=59e8b22390">
-    <link rel="stylesheet" href="_/theme/app.css?v=dcbec3f160">
+    <link rel="stylesheet" href="_/theme/app.css?v=4f0dd7b00e">
     <script src="_/theme/app-kit.js?v=0703b1d01b"></script>
     <script src="_/theme/cc-explore.js?v=8fa6fab73d"></script>
     <script src="_/theme/cc-kit.js?v=3539912dc4"></script>
-    <script defer src="_/theme/cc-shape.js?v=f16ff12326"></script>
+    <script defer src="_/theme/cc-shape.js?v=2865575244"></script>
 package_name: CarChoice
 runtime_options:
   client_version: '3'

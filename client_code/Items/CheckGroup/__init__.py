@@ -12,7 +12,7 @@ class CheckGroup(CheckGroupTemplate):
         self.points_panel.add_event_handler("x-photo", self._photo)
 
     def _tick(self, **event_args):
-        self.parent.raise_event("x-tick", key=event_args["key"])
+        self.parent.raise_event("x-tick", key=event_args["key"], typing=event_args.get("typing", False))
 
     def _photo(self, **event_args):
         self.parent.raise_event("x-photo", key=event_args["key"], remove=event_args.get("remove"))

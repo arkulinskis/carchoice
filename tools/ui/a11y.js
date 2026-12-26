@@ -9,8 +9,8 @@
    Resolves to {ok, log}. Keep log lines ASCII (the Windows console). */
 (async function () {
   /*AXE*/
-  const PUBLIC = ['#landing', '#auth', '#auth/signup', '#brands', '#markets', '#compare', '#explore'];  // #explore last: the car page is found from it
-  const MEMBER = ['#explore', '#picks', '#listings', '#searches', '#compare', '#profile'];
+  const PUBLIC = ['#landing', '#auth', '#auth/signup', '#brands', '#markets', '#compare', '#cost', '#paste', '#inspect', '#couple', '#explore'];  // #explore last: the car page is found from it
+  const MEMBER = ['#home', '#explore', '#picks', '#couple', '#inspect', '#cost', '#paste', '#listings', '#searches', '#compare', '#profile'];
   const log = [], bad = [];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function until(fn, what, ms) {
@@ -58,6 +58,11 @@
   }
 
   try {
+    if (window.SEED) {   // run after seed.js: the same pages, but full
+      for (const h of [SEED.home, '#listings', '#compare', '#cost', SEED.inspect, SEED.sheet, SEED.couple, '#picks']) await scan(h);
+      log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
+      return { ok: !bad.length, log: log };
+    }
     // ---------------------------------------------------------------- the sign-in page
     await page('#auth', () => $$('.au-card input').length >= 2);
     ok(!!$('[role=heading][aria-level="1"]'), 'sign-in: the title is the main heading');
@@ -102,7 +107,7 @@
     type(inputs[0], 'Access Tester'); type(inputs[1], 'a11y' + Date.now() + '@example.com'); type(inputs[2], 'Hb-' + Math.random().toString(36).slice(2) + '-Kq7');
     const box = $('.au-card input[type=checkbox]'); if (box && !box.checked) box.click();
     $$('.anvil-role-btn-block button').find((b) => /Create account/.test(b.textContent)).click();
-    await until(() => location.hash === '#explore' && window.UI_READY, 'signed in', 30000);
+    await until(() => location.hash === '#home' && window.UI_READY, 'signed in', 30000);
     for (const h of MEMBER) await scan(h);
     log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
     return { ok: !bad.length, log: log };

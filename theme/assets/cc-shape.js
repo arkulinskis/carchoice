@@ -269,7 +269,7 @@
         i = 0; var gx = (s.front + s.rear) / 2, gz = s.W / 2 + .03;
         [gx, 0, gz, gx, s.g, gz, gx - .5, s.g, gz, gx + .5, s.g, gz, gx - .5, .004, gz, gx + .5, .004, gz].forEach(function (v) { b[i++] = v; });
         lg.attributes.position.needsUpdate = hg.attributes.position.needsUpdate = true;
-        st.at = { l: new T.Vector3(0, .02, z + .1), h: new T.Vector3(xh + .06, s.H * .62, z - .42), g: new T.Vector3(gx, s.g * .5, gz + .02) };
+        st.at = { l: new T.Vector3(-s.L * .27, .02, z + .1), h: new T.Vector3(xh + .06, s.H * .62, z - .42), g: new T.Vector3(gx, s.g * .5, gz + .02) };
       }
       function tint() {
         var dk = document.documentElement.getAttribute('data-theme') === 'dark' || (document.documentElement.getAttribute('data-theme') !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);

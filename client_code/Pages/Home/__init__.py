@@ -76,7 +76,7 @@ class Home(HomeTemplate):
             i = f["inspected"]
             stop = i["stoppers"]
             h = "Sort out the papers first" if stop else "Make your offer on the %s" % car
-            p = ("You marked a problem with: %s. That is a reason to stop, not a reason for a discount." % "; ".join(checklist.TITLES[k] for k in stop)) if stop else \
+            p = ("You marked %s. That is a reason to stop, not a reason for a discount." % " and ".join(checklist.problem(k) for k in stop)) if stop else \
                 "%d fine, %s on your list. The sheet turns that into an opening offer and a price to walk away at." % (i["ok"], state.plural(i["bad"], "problem"))
             a, b = ("Write the offer", router.href("sheet", fid)), ("Back to the checklist", router.href("inspect", "listing", fid))
             if stop:

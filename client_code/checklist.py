@@ -27,8 +27,8 @@ SECTIONS = [
         ("panels", "Body panels, doors, hood and trunk line up, same colour", "Uneven gaps or a different shade can mean a repair.", "caaq"),
         ("rust", "No blisters or bulges on fenders, roof edge and doors", "A blister is rust working from under the paint.", "caaq"),
         ("glass", "Windshield, windows, mirrors and light clusters", "Cracks, or water inside a light.", "caaq"),
-        ("tread", "Tire tread is well above the wear bars, and even", "Wear bars level with the tread: the tire is finished.", "nhtsa"),
-        ("winter_tyres", "Winter tires, if they come with it: over 4 mm and with the snowflake", "Close to 4 mm is too worn for snow.", "tc"),
+        ("tread", "Tyre tread is well above the wear bars, and even", "Wear bars level with the tread: the tyre is finished.", "nhtsa"),
+        ("winter_tyres", "Winter tyres, if they come with it: over 4 mm and with the snowflake", "Close to 4 mm is too worn for snow.", "tc"),
         ("under", "Look underneath: rocker panels, floor, brake discs", "Holes, flaking rust, fresh drips, a smell of gas.", "caaq"),
     ]),
     ("Under the hood, engine cold", [
@@ -52,9 +52,30 @@ SECTIONS = [
         ("after", "Look underneath again after the drive", "New drips where it stood.", "caaq"),
     ]),
 ]
+# What a point is called once it is ticked as a problem: the titles above say how it SHOULD be, so they can't be repeated to a seller
+PROBLEMS = {
+    "vin": "a VIN that doesn't match everywhere", "owner": "a seller who isn't the registered owner", "history": "a question about the ownership history",
+    "lien": "a debt registered on the car", "bills": "no bills that prove the mileage", "recalls": "a recall that is still open",
+    "panels": "body panels or paint that don't match", "rust": "rust blisters", "glass": "damaged glass or lights", "tread": "worn or uneven tyres",
+    "winter_tyres": "winter tyres too worn for snow, or without the snowflake", "under": "rust, drips or worn discs underneath", "oil": "a low oil level",
+    "leaks": "a leak or burnt smell under the hood", "water": "damp inside", "belts": "a seat belt that doesn't work as it should",
+    "lights_on": "a warning light that stays on or never lights", "heat": "heating or air conditioning that doesn't work as it should",
+    "controls": "something electric inside that doesn't work", "keys": "only one key", "start": "a rough start or smoke", "brakes": "brakes that shake, pull or make noise",
+    "steer": "steering that isn't straight", "gears": "gears that slip or knock", "highway": "noise at highway speed", "after": "fresh drips after the drive",
+}
 TITLES = {k: t for _, items in SECTIONS for k, t, _, _ in items}
 STOPPERS = ("vin", "owner", "lien")   # a problem here is about whether to buy at all, not about the price
 STATES = ("ok", "bad", "na")
+
+
+def problem(key, label=""):
+    """What a point ticked as a problem is called: on the summary, on the offer sheet and to the seller."""
+    if key in PROBLEMS:
+        return PROBLEMS[key]
+    label = str(label or "something else")
+    if label.startswith("Recall: "):
+        return "a recall without proof of repair (%s)" % label[8:].lower()
+    return "a problem with the " + label.lower()
 
 
 def points_from(safety):
@@ -63,7 +84,9 @@ def points_from(safety):
         return []
     out = []
     n = (safety.get("complaints") or {}).get("count") or 0
-    for name, count in ((safety.get("complaints") or {}).get("top") or [])[:5]:
+    for name, count in ((safety.get("complaints") or {}).get("top") or [])[:6]:
+        if "unknown" in str(name).lower():
+            continue   # nothing to look at
         out.append({"key": "c:" + str(name)[:40], "title": name,
                     "detail": "%d of the %d complaints owners filed for this model year mention it. Listen, look and ask." % (count, n)})
     for r in (safety.get("recalls") or [])[:8]:

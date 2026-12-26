@@ -36,7 +36,7 @@ class CostBar(CostBarTemplate):
         self.spread.style["width"] = "%.2f%%" % (100.0 * (r["high"] - r["low"]) / top)
         words = {"lost": "value lost", "energy": {"ev": "charging", "phev": "fuel and charging"}.get(r["kind"], "fuel"), "interest": "interest",
                  "maintenance": "maintenance", "tyres": "tyres", "insurance": "insurance"}
-        self.parts.text = "%s a month. " % fmt.money(round(r["monthly"], -1), cur) + ", ".join(
+        self.parts.text = "%s a month: " % fmt.money(round(r["monthly"], -1), cur) + ", ".join(
             "%s %s" % (words[k], fmt.money(round(r[k], -2), cur)) for k in PARTS if r[k]) + (". Left out, no data: %s." % ", ".join(r["missing"]) if r["missing"] else ".")
 
     def _typed(self):

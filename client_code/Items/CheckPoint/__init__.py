@@ -37,10 +37,21 @@ class CheckPoint(CheckPointTemplate):
         self._draw()
         self.parent.raise_event("x-tick", key=self.item["key"])
 
+    @handle("note_box", "change")
+    def note_box_change(self, **event_args):
+        self.t["n"] = self.note_box.text or ""
+        self.parent.raise_event("x-tick", key=self.item["key"], typing=True)
+
     @handle("note_box", "lost_focus")
     def note_box_lost_focus(self, **event_args):
-        if (self.note_box.text or "") != (self.t.get("n") or ""):
-            self.t["n"] = self.note_box.text or ""
+        if self.t.get("n"):
+            self.parent.raise_event("x-tick", key=self.item["key"])   # now the list below follows
+
+    @handle("cost_box", "change")
+    def cost_box_change(self, **event_args):
+        v = prefs.number(self.cost_box.text)
+        if v is not False:
+            self.t["c"] = v
             self.parent.raise_event("x-tick", key=self.item["key"])
 
     @handle("cost_box", "lost_focus")
@@ -48,9 +59,6 @@ class CheckPoint(CheckPointTemplate):
         v = prefs.number(self.cost_box.text)
         if v is False:
             state.toast("The cost needs to be a number.", "error")
-        elif v != self.t.get("c"):
-            self.t["c"] = v
-            self.parent.raise_event("x-tick", key=self.item["key"])
 
     @handle("photo_button", "click")
     def photo_button_click(self, **event_args):

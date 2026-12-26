@@ -161,25 +161,26 @@ class Inspect(InspectTemplate):
         self.dom_nodes["bar"].style.width = "%d%%" % round(100.0 * done / s["total"])
         self.sum_line.text = "%d fine, %s, %d you couldn't tell, %d still open." % (s["ok"], state.plural(s["bad"], "problem"), s["na"], s["left"])
         self.stop_box.visible = bool(s["stoppers"])
-        self.stop_box.text = "Stop and settle this first: %s." % "; ".join(checklist.TITLES[k] for k in s["stoppers"])
-        bad = [(checklist.TITLES.get(k) or t.get("l") or k, t) for k, t in d["ticks"].items() if t.get("s") == "bad"]
+        self.stop_box.text = "Stop and settle this first: %s." % "; ".join(checklist.problem(k) for k in s["stoppers"])
+        bad = [(checklist.problem(k, t.get("l")), t) for k, t in d["ticks"].items() if t.get("s") == "bad"]
         cost = sum(t.get("c") or 0 for _, t in bad)
-        self.bad_panel.items = [{"left": name + ((": " + t["n"]) if t.get("n") else ""), "right": fmt.money(t["c"], d["currency"]) if t.get("c") else ""} for name, t in bad] + (
+        self.bad_panel.items = [{"left": name[:1].upper() + name[1:] + ((": " + t["n"]) if t.get("n") else ""), "right": fmt.money(t["c"], d["currency"]) if t.get("c") else ""} for name, t in bad] + (
             [{"left": "Your estimates together", "right": fmt.money(cost, d["currency"]), "strong": True}] if cost else [])
 
-    def _tick(self, key, **event_args):
+    def _tick(self, key, typing=False, **event_args):
         self.d["ticks"][key]["t"] = float(window.Date.now())
         self.d["sent"] = False
         self._keep()
-        self._sum()
+        if not typing:
+            self._sum()
         self._soon()
 
-    @handle("note_box", "lost_focus")
-    def note_box_lost_focus(self, **event_args):
-        if (self.note_box.text or "") != (self.d.get("note") or ""):
-            self.d["note"], self.d["sent"] = self.note_box.text or "", False
-            self._keep()
-            self._soon()
+    @handle("note_box", "change")
+    def note_box_change(self, **event_args):
+        """Kept while typing: a phone that is locked or closed mid-sentence loses nothing."""
+        self.d["note"], self.d["sent"] = self.note_box.text or "", False
+        self._keep()
+        self._soon()
 
     # ---- to the account, when there is one and a connection
     def _soon(self):

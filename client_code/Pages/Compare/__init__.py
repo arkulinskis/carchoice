@@ -61,7 +61,7 @@ class Compare(CompareTemplate):
     def _cost_rows(self, cars, n):
         """The "Cost to own" group (cost.py): what each car costs over the person's years, cheapest marked best."""
         a = cost.get()
-        est = [cost.estimate(c, a) for c in cars]
+        est = [cost.estimate(c["s"], a) for c in self.full]
         if not any(est):
             return []
         years = int(a.get("years") or 5)

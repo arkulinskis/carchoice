@@ -1182,8 +1182,8 @@ a.anvil-role-so-link { font-size: .875rem; overflow-wrap: anywhere; }
 .anvil-role-bw-lead, .bw-lead { color: var(--c-muted); font-size: 1.1rem; line-height: 1.5; max-width: 62ch; margin: 10px 0 0; }
 .anvil-role-bw-say { font-size: 1.02rem; line-height: 1.5; max-width: 66ch; }
 .anvil-role-bw-title { font-weight: 700; color: var(--c-ink); overflow-wrap: anywhere; }
-.anvil-role-bw-price { font: 700 1.1rem/1.3 var(--font-display); font-variant-numeric: tabular-nums; }
-.anvil-role-bw-huge { font: 800 clamp(2.2rem, 4.4vw, 3.2rem)/1.05 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.anvil-role-bw-price { font: 700 1.1rem/1.3 var(--font-display); }
+.anvil-role-bw-huge { font: 800 clamp(2.2rem, 4.4vw, 3.2rem)/1.05 var(--font-display); letter-spacing: -.03em; color: var(--c-ink); }
 .anvil-role-bw-verdict { font: 800 1.5rem/1.2 var(--font-display); margin-bottom: 4px; }
 .ui h3.bw-sub { font-size: 1.02rem; margin: 22px 0 4px; }
 .bw-page { max-width: 1240px; margin-left: auto; margin-right: auto; padding-top: clamp(24px, 4vw, 48px); }
@@ -1207,7 +1207,7 @@ a.anvil-role-so-link { font-size: .875rem; overflow-wrap: anywhere; }
 .bw-step.is-done { border-top-color: var(--c-brand); } .bw-step.is-done .bw-step-dot { background: var(--c-brand); border-color: var(--c-brand); }
 .bw-step.is-now .bw-step-dot { background: var(--c-accent); border-color: var(--c-accent); width: 18px; height: 18px; top: -10px; }
 .anvil-role-bw-step-l { font-weight: 600; } .bw-step.is-now .anvil-role-bw-step-l { color: var(--c-ink); font-weight: 700; }
-.bw-couple { margin: clamp(28px, 4vw, 48px) 0 0; display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.ui .bw-couple { margin: clamp(28px, 4vw, 48px) 0 0 !important; display: flex; gap: 10px; align-items: center; font-weight: 600; }
 .bw-watch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 14px 0; }
 a.bw-watch-main { text-decoration: none; }
 .bw-watch-line { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; margin: 0 !important; }
@@ -1226,9 +1226,9 @@ a.bw-watch-main { text-decoration: none; }
 
 /* the ads behind a price */
 .bw-comps { margin: 16px 0 12px; border-top: 2px solid var(--c-ink); }
-.bw-comp { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(78px, auto)) minmax(110px, auto); gap: 4px 16px; padding: 10px 8px; border-bottom: 1px solid var(--c-line); align-items: start; }
+.bw-comp { display: grid; grid-template-columns: minmax(0, 1fr) 76px 104px 112px 112px; gap: 4px 12px; padding: 10px 8px; border-bottom: 1px solid var(--c-line); align-items: start; }
 .bw-comp.is-this { background: var(--c-brand-soft); }
-.bw-comp-ad { min-width: 0; } .bw-num { text-align: right; font-variant-numeric: tabular-nums; display: grid; }
+.bw-comp-ad { min-width: 0; } .bw-num { text-align: right; font-variant-numeric: tabular-nums; display: grid; } .bw-num .anvil-label, .bw-num .anvil-label > .anvil-label-text { text-align: inherit; width: 100%; }
 .bw-num small { color: var(--c-muted); font-size: .8125rem; } .bw-same { font-weight: 700; }
 .bw-track { display: block; position: relative; height: 2px; background: var(--c-line-2); margin: 8px 6px 4px; }
 .bw-track i { position: absolute; top: -4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--c-accent); }
@@ -1253,8 +1253,8 @@ a.bw-watch-main { text-decoration: none; }
 .bw-cost { padding: 18px 0 16px; }
 .bw-cost-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .bw-cost-name { text-decoration: none; font-size: 1.1rem; }
 .bw-cost-price { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--c-muted); font-size: .875rem; } .ui .bw-cost-price input { width: 118px; min-height: 40px; padding: 7px 10px; text-align: right; }
-.bw-bar { position: relative; display: flex; height: 26px; margin: 10px 0 14px; } .bw-bar > i { display: block; height: 100%; box-shadow: inset -2px 0 0 var(--c-bg); }
-.bw-bar > b { position: absolute; bottom: -9px; height: 7px; border: 2px solid var(--c-ink); border-top: 0; }
+.bw-bar { position: relative; display: flex; height: 26px; margin: 10px 0 14px; } .bw-bar i { display: block; height: 100%; box-shadow: inset -2px 0 0 var(--c-bg); }
+.bw-bar b { position: absolute; bottom: -9px; height: 7px; border: 2px solid var(--c-ink); border-top: 0; }
 .bw-bar .s1, .bw-key .s1 { background: var(--c-brand); } .bw-bar .s2, .bw-key .s2 { background: var(--c-accent); }
 .bw-bar .s3, .bw-key .s3 { background: var(--c-warn); } .bw-bar .s4, .bw-key .s4 { background: color-mix(in srgb, var(--c-brand) 45%, var(--c-surface)); }
 .bw-bar .s5, .bw-key .s5 { background: var(--c-faint); } .bw-bar .s6, .bw-key .s6, .cc-seg.s6, .cc-key.s6 { background: var(--c-good); }
