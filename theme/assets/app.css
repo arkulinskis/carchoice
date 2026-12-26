@@ -1390,3 +1390,9 @@ a.bw-watch-main { text-decoration: none; }
 /* The two answers under a question (Anvil draws these itself, white on both themes): same look as the app's buttons, the yes last and filled. */
 .anvil-role-app-dialog :is(.anvil-modal-footer, .modal-footer) button { font: 600 .95rem/1.2 var(--font-body); min-height: 44px; padding: 10px 18px; border-radius: 6px; border: 1px solid var(--c-line-2); background: var(--c-surface); color: var(--c-ink); box-shadow: none; }
 .anvil-role-app-dialog :is(.anvil-modal-footer, .modal-footer) button:last-child { background: var(--c-brand); border-color: var(--c-brand); color: var(--c-brand-ink); }
+.bw-sheet textarea { field-sizing: content; min-height: 110px; }
+@media (max-width: 720px) {
+  .bw-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); } .bw-scale button { width: auto; } .bw-scale span { grid-column: 1 / 4; grid-row: 1; margin: 0; } .bw-scale span:last-child { grid-column: 4 / 6; text-align: right; }
+  .ls-act { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; } .ls-act select { width: 100%; min-width: 0; padding-inline: 8px; }
+  .cz-lab { font-size: .75rem; padding: 3px 5px; }
+}

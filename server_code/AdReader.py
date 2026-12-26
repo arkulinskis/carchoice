@@ -120,7 +120,7 @@ def read(url, text, cars):
     found = []
     for m in re.finditer(r"(?:(ca\$|c\$|us\$|a\$|\$|€|£|cad|usd|eur|gbp)[ \u00a0]?" + NUM + r"(?!\s?(?:km|kms|mi|miles)\b))|(?:" + NUM + r"[ \u00a0]?(\$|€|£|cad|usd|eur|gbp|dollars))", low):
         v = _n(m.group(2) or m.group(3))
-        around = low[max(0, m.start() - 26):m.start()] + " | " + low[m.end():m.end() + 16]
+        around = re.split(r"[,;\n]|\. ", low[max(0, m.start() - 26):m.start()])[-1] + " | " + re.split(r"[,;.\n]", low[m.end():m.end() + 16])[0]   # the same phrase only
         if v < 500 or v > 2000000 or re.search(r"/ ?(mo|wk|week|month|sem|mois)|per (month|week)|par (mois|semaine)|a month|biweekly|deposit|depot|fee|frais|save|off\b|rabais|was |repair|worth|valeur|reparation", around):
             continue
         code = re.match(r"[ \u00a0]?(cad|usd|aud|eur|gbp)\b", low[m.end():])   # "$29,500 CAD"
@@ -193,7 +193,7 @@ def questions(f, low, have_text):
     if silent(r"maintenance|service record|service history|entretien|factures|serviced"):
         q.append("Do you have the service bills?")
     if silent(r"winter ti|snow ti|pneus d'hiver|pneus hiver|4 pneus"):
-        q.append("Do winter tires come with it, and how old are they?")
+        q.append("Do winter tyres come with it, and how old are they?")
     q.append("May I have my own mechanic look at it before we agree?")
     q.append("Why are you selling it?" if (f.get("seller") or {}).get("value") != "Dealer" else "What is the total out the door, with every fee, in writing?")
     if not have_text:

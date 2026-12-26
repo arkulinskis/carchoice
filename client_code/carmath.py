@@ -134,7 +134,7 @@ def aged_value(price, age):
 
 
 # ---------------------------------------------------------------- winter score
-WINTER_LAW = {"line": "Québec: winter tires are required from 1 December to 15 March.",
+WINTER_LAW = {"line": "Québec: winter tyres are required from 1 December to 15 March.",
               "url": "https://saaq.gouv.qc.ca/en/road-safety/modes-transportation/automobile/winter-driving", "seen": "26 December 2026"}
 CLEAR_LO, CLEAR_HI = 120.0, 220.0     # mm: no points at or under the first, all four at or over the second
 TYRE_LO, TYRE_HI = 700.0, 1400.0      # CAD a set: both points at or under the first, none at or over the second
