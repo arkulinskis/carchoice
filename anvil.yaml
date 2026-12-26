@@ -1,5 +1,159 @@
 allow_embedding: false
 db_schema:
+  listing_checks:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: listing
+      target: listings
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: at
+      type: datetime
+    - admin_ui:
+        order: 3
+        width: 200
+      name: result
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: price
+      type: number
+    indexes: []
+    server: full
+    title: Price history
+  inspections:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: listing
+      target: listings
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: car
+      target: cars
+      type: link_single
+    - admin_ui:
+        order: 3
+        width: 200
+      name: key
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: year
+      type: number
+    - admin_ui:
+        order: 6
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 7
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Inspections
+  couples:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: token
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: cars
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 200
+      name: a_name
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: b_name
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: a_ratings
+      type: simpleObject
+    - admin_ui:
+        order: 6
+        width: 200
+      name: b_ratings
+      type: simpleObject
+    - admin_ui:
+        order: 7
+        width: 200
+      name: a_done
+      type: bool
+    - admin_ui:
+        order: 8
+        width: 200
+      name: b_done
+      type: bool
+    - admin_ui:
+        order: 9
+        width: 200
+      name: ended
+      type: bool
+    - admin_ui:
+        order: 10
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Couple rounds
   lifetime_purchases:
     client: none
     columns:
@@ -452,6 +606,11 @@ db_schema:
         order: 15
         width: 200
       name: deal
+      type: simpleObject
+    - admin_ui:
+        order: 16
+        width: 200
+      name: sheet
       type: simpleObject
     indexes: []
     server: full

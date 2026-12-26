@@ -10,14 +10,18 @@ Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; ed
 """
 APP_NAME = "CarChoice"
 FREE = [
-    "The 44-filter table",
-    "Your five",
-    "Marketplace searches",
+    "All 268 models, 44 filters, your five and compare",
+    "Price checks with every ad behind them, deal check, scam signs",
+    "Recalls, complaints and the inspection-day checklist",
+    "Five-year costs, winter score, electric range in winter",
+    "One negotiation sheet and one round of rating together",
 ]
 PAID = [
-    "Price checks on saved listings",
-    "CSV imports",
+    "A negotiation sheet for every ad: opening offer, reasons, walk-away price",
+    "Print each one as a page to take with you",
+    "Rate your five together as often as you like",
+    "For all the cars you look at, not per report",
 ]
-PRICE = 34
+PRICE = 9
 CAPS = {}
 FREE_CAPS = {}

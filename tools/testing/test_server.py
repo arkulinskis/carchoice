@@ -20,6 +20,8 @@ PROJECT = HERE.parents[1]
 _tmp = pathlib.Path(tempfile.mkdtemp())
 shutil.copytree(PROJECT / "server_code", _tmp / "app")
 (_tmp / "app" / "__init__.py").write_text("")
+for shared in ("carmath.py", "checklist.py"):  # client modules the server uses too
+    shutil.copy(PROJECT / "client_code" / shared, _tmp / "app" / shared)
 os.environ["ANVIL_APP_YAML"] = str(PROJECT / "anvil.yaml")  # the mock's tables follow the app's own schema
 sys.path[:0] = [str(HERE / "mock"), str(_tmp)]
 import anvil.server  # noqa: E402
@@ -245,6 +247,101 @@ as_user(ana)
 ok(call("delete_listing", cheap["id"]))
 assert call("list_listings")["total"] == 4
 
+# ---------------------------------------------------------------------------------- comparables, price history, the next step, sheets, couples, ads
+as_user(ana)
+H = call("get_home")
+assert ok(H)["step"] in ("inspect", "more_ads") and H["ads"] == 4, H["step"]
+L3 = [x for x in call("list_listings")["listings"] if x["price"]]
+assert len(L3) == 3 and all(x["score"]["enough"] and x["watch"]["checks"] for x in L3)
+cp = ok(call("get_comparables", L3[0]["id"]))
+assert len(cp["ads"]) == 3 and cp["need"] == 3 and cp["everyone"] == {"enough": False, "need": 8, "people": 4}
+this = [a for a in cp["ads"] if a["this"]][0]
+assert this["same"] == this["price"] and this["by_year"] == 0 and this["by_km"] == 0
+assert all(abs(a["price"] + a["by_year"] + a["by_km"] - a["same"]) <= 2 for a in cp["ads"]), cp["ads"]
+r = ok(call("check_listing", L3[0]["id"], "lower", str(L3[0]["price"] - 900)))["listing"]
+assert r["watch"]["change"] == -900 and r["price"] == L3[0]["price"] - 900
+bad(call("check_listing", L3[0]["id"], "lower", ""))
+bad(call("check_listing", L3[0]["id"], "teleported"))
+assert ok(call("check_listing", L3[0]["id"], "gone"))["listing"]["watch"]["gone"]
+r = ok(call("check_listing", L3[0]["id"], "back"))["listing"]["watch"]
+assert r["came_back"] and not r["gone"]
+M["Safety"]._store("TOYOTA|RAV4|2022", {"model": "RAV4", "matched": True, "recall_count": 1, "url": "https://www.nhtsa.gov/x", "recalls": [
+    {"id": "22V1", "date": "2022-01-01", "component": "Seats", "summary": "A weld.", "consequence": "", "remedy": "", "park": False}],
+    "complaints": {"count": 142, "crashes": 0, "fires": 0, "injuries": 0, "top": [["Electrical system", 60]]}})
+one = [x for x in L3 if x["year"] == 2022][0]
+ins = ok(call("inspection_for", "listing", one["id"]))
+assert ins["key"] == "l:" + one["id"] and ins["nhtsa"]["complaints"] == 142 and "60 of the 142" in ins["nhtsa"]["points"][0]["detail"]
+ok(call("save_inspection", ins["key"], {"name": "x", "year": 2022, "ticks": {"rust": {"s": "bad", "n": "left door", "c": 600, "t": 5}, "oil": {"s": "ok", "t": 5}}}))
+s2 = ok(call("save_inspection", ins["key"], {"ticks": {"rust": {"s": "ok", "t": 2}, "tread": {"s": "bad", "c": 500, "t": 9}, "zz": {"s": "evil"}}}))
+assert s2["data"]["ticks"]["rust"]["s"] == "bad" and s2["summary"]["bad"] == 2 and "zz" not in s2["data"]["ticks"], "the newest answer wins"
+assert call("get_home")["step"] == "offer"
+sh = ok(call("save_sheet", one["id"], {"room": "5"}))["sheet"]
+assert sh["repairs"] == 1100 and sh["plan"]["open"] <= sh["plan"]["walk"] <= one["price"] and any("blisters" in x for x in sh["reasons"])
+assert call("get_home")["step"] == "agree"
+as_user(bob)
+for fn, args in [("get_sheet", (one["id"],)), ("get_comparables", (one["id"],)), ("check_listing", (one["id"], "gone")),
+                 ("inspection_for", ("listing", one["id"])), ("save_inspection", (ins["key"], {"ticks": {}})), ("save_sheet", (one["id"], {}))]:
+    bad(call(fn, *args), fn)
+as_user(ana)
+_was = M["Lifetime"].gate_on
+M["Lifetime"].gate_on = lambda s=None: True  # payments on: one free sheet, the comparables and the checklist stay open
+other = [x for x in L3 if x["id"] != one["id"]][0]
+assert ok(call("get_sheet", one["id"])).get("sheet") and ok(call("get_sheet", other["id"])).get("locked")
+assert call("save_sheet", other["id"], {}).get("locked") and ok(call("get_comparables", other["id"]))
+tok = ok(call("couple_start"))["token"]
+assert call("couple_start").get("locked")
+M["Lifetime"].gate_on = _was
+v = ok(call("couple_get", tok))
+ids_ = [c["id"] for c in v["cars"]]
+assert v["side"] == "a" and len(ids_) >= 2 and "@" not in json.dumps(v)
+bad(call("couple_rate", tok, {ids_[0]: {"stars": 5}}, "", True), "every car needs stars")
+ok(call("couple_rate", tok, {i: {"stars": 5 - n, "note": "secret"} for n, i in enumerate(ids_)}, "", True))
+as_user(None)
+v = ok(call("couple_get", tok))
+assert v["side"] == "b" and v["results"] is None and v["mine"] == {} and "secret" not in json.dumps(v), "nothing leaks before both are done"
+v = ok(call("couple_rate", tok, {i: {"stars": 3, "no": n == 0} for n, i in enumerate(ids_)}, "Kim", True))
+assert v["both"] and v["results"][-1]["id"] == ids_[0] and v["b_name"] == "Kim"
+bad(call("couple_rate", tok, {}, "", False), "finished answers stay")
+bad(call("couple_get", "x" * 24))
+as_user(bob)
+ok(call("couple_end", tok))
+ok(call("couple_get", tok))  # someone else can't end it
+as_user(ana)
+ok(call("couple_end", tok))
+as_user(None)
+bad(call("couple_get", tok))
+A = ok(call("read_ad", "https://www.kijiji.ca/v-cars-trucks/city-of-montreal/2021-toyota-rav4-awd/1665544332",
+            "2021 Toyota RAV4 XLE AWD. 61,200 km. Asking $29,500 obo or $249/biweekly. Rebuilt title. E-transfer deposit to hold it."))
+F = {k: v["value"] for k, v in A["fields"].items()}
+assert F == {"car": T.cars.get(slug="toyota-rav4").get_id(), "year": 2021, "price": 29500, "km": 61200, "currency": "CAD"}, F
+assert {"deposit", "payment", "history"} <= {x["key"] for x in A["signs"]} and "29,500" in A["fields"]["price"]["words"]
+A = ok(call("read_ad", "https://www.kijiji.ca/v-autos/laval/2019-honda-civic-lx/1", ""))
+assert A["fields"]["year"]["value"] == 2019 and A["fields"]["year"]["from"] == "address" and "price" not in A["fields"]
+A = ok(call("read_ad", "", "Mazda CX-5 2020, 84 000 km, prix demandé 21 995 $, pneus d'hiver inclus, jamais accidenté. Autonomie 700 km"))
+F = {k: v["value"] for k, v in A["fields"].items()}
+assert F["km"] == 84000 and F["price"] == 21995 and F["year"] == 2020 and not any("winter" in q for q in A["questions"]), (F, A["questions"])
+A = ok(call("read_ad", "", "Two cars: 2018 at $12,000 and 2020 at $19,000, call me about them"))
+assert "price" not in A["fields"] and "year" not in A["fields"], "two answers = unclear = empty"
+bad(call("read_ad", "javascript:alert(1)", ""))
+bad(call("read_ad", "", "hi"))
+X = importlib.import_module("app.carmath")
+assert X.winter_score({"drive": ["FWD", "AWD"], "ground": 200, "size": "Compact"})["score"] == 8.6
+assert X.winter_score({"drive": ["FWD"], "size": "Compact"})["score"] is None
+assert X.winter_range({"fuel": ["Electric"], "ev_range": 500, "regions": ["North America"]})["low"] == 305
+assert X.winter_range({"fuel": ["Hybrid"], "ev_range": 500}) is None
+n_ = X.negotiate(20000, 18000, 500, 5, 17000, 1000)
+assert n_["open"] == 16000 and n_["walk"] == 16000 and n_["capped"], n_
+
+# ---------------------------------------------------------------------------------- the public price pages
+P = M["PricePages"]
+for _, slug_, y_ in P.PAGES:
+    r_ = T.cars.get(slug=slug_)
+    assert r_ and r_["specs"]["year_from"] <= y_, "price pages only for years of the generation in the table: %s %s" % (slug_, y_)
+M["Safety"]._store("HONDA|CIVIC|2022", {"model": "CIVIC", "matched": True, "recall_count": 0, "url": "https://www.nhtsa.gov/x", "recalls": [], "complaints": {"count": 142, "crashes": 0, "fires": 0, "injuries": 0, "top": [["Steering", 80]]}})
+h_ = P.model_page("https://x.example", "honda-civic", 2022)
+assert "Not enough data" in h_ and "142 complaints" in h_ and "Is this a good price for a 2022 Honda Civic?" in h_ and "None" not in h_
+assert "honda-civic-2022" in P.index_page("https://x.example") and "/good-price/ford-f-150-2021" in M["seo_routes"].sitemap_xml("https://x.example")
+
 # ---------------------------------------------------------------------------------- admin: car data
 as_user(ana)
 for fn, args in [("admin_import_preview", ("make,model\nA,B",)), ("admin_import", ("make,model\nA,B",)),
@@ -357,7 +454,8 @@ assert "email" in r["tables"]["users"] and "specs" in r["tables"]["cars"] and r[
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_car", "cars_summary",
-          "compare_cars", "list_brands", "popular_picks", "list_marketplaces", "car_safety", "lifetime_status", "lifetime_confirm",}
+          "compare_cars", "list_brands", "popular_picks", "list_marketplaces", "car_safety", "lifetime_status", "lifetime_confirm",
+          "inspection_for", "couple_get", "couple_rate", "read_ad"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
