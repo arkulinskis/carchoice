@@ -265,6 +265,19 @@ bad(call("check_listing", L3[0]["id"], "teleported"))
 assert ok(call("check_listing", L3[0]["id"], "gone"))["listing"]["watch"]["gone"]
 r = ok(call("check_listing", L3[0]["id"], "back"))["listing"]["watch"]
 assert r["came_back"] and not r["gone"]
+_S, _g = M["Safety"], M["Safety"]._get
+_ask = []
+def _fake(path):
+    _ask.append(path)
+    if "/models?" in path:
+        return {"results": [{"model": "E-150"}]}
+    if "/recalls/" in path:
+        return {"results": [{"NHTSACampaignNumber": "1", "Component": "Engine", "Summary": "x"}]}
+    return {"results": [{"components": "ENGINE"}] * 3 if "SUPER%20CREW" in path else []}
+_S._get = _fake
+assert _S.fetch("Ford", "F-150", 2021)["complaints"]["count"] == 3, "complaints are filed under the cab name"
+assert _S.fetch("Ram", "1500", 2021)["complaints"]["unknown"] is True, "no complaints under an unknown name is not 'none'"
+_S._get = _g
 M["Safety"]._store("TOYOTA|RAV4|2022", {"model": "RAV4", "matched": True, "recall_count": 1, "url": "https://www.nhtsa.gov/x", "recalls": [
     {"id": "22V1", "date": "2022-01-01", "component": "Seats", "summary": "A weld.", "consequence": "", "remedy": "", "park": False}],
     "complaints": {"count": 142, "crashes": 0, "fires": 0, "injuries": 0, "top": [["Electrical system", 60]]}})

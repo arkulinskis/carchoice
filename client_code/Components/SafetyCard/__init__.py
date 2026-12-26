@@ -97,8 +97,8 @@ class SafetyCard(SafetyCardTemplate):
         self.status.text = "%s%s%s" % (name, "" if r.get("matched") else " (closest NHTSA match: %s)" % r["model"], gen)
         self.figs.visible = True
         self.n_recalls.text = str(r["recall_count"])
-        self.n_complaints.text = str(c["count"])
-        bits = []
+        self.n_complaints.text = "?" if c.get("unknown") else str(c["count"])
+        bits = ["NHTSA files this model's complaints under other names, so they can't be counted here: open its page below"] if c.get("unknown") else []
         for n, what in ((c["crashes"], "a crash"), (c["fires"], "a fire")):
             if n:
                 bits.append("%s %s" % (state.plural(n, "complaint mentions", "complaints mention"), what))

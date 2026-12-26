@@ -1381,7 +1381,7 @@ a.bw-watch-main { text-decoration: none; }
   @page { margin: 14mm; }
   :root, :root[data-theme] { --c-bg: #fff; --c-surface: #fff; --c-surface-2: #eee; --c-ink: #000; --c-muted: #333; --c-faint: #333; --c-line: #bbb; --c-line-2: #888; --c-brand: #1f5f8b; --c-accent-ink: #000; --c-good: #1c7b51; --c-bad: #a01f16; --c-bad-soft: #fff; color-scheme: light; }
   html, body { background: #fff !important; }
-  .ui-header, .ui-footer, .ui-tabbar, .bw-noprint, .bw-gate, .anvil-notification, [data-notify="container"], #anvil-badge { display: none !important; }
+  .ui-header, .ui-footer, .ui-tabbar, .bw-noprint, .anvil-role-bw-noprint, .bw-gate, .anvil-notification, [data-notify="container"], #anvil-badge { display: none !important; }
   .ui-wrap { padding: 0 !important; max-width: none; } .bw-print-only { display: block; font-weight: 700; margin: 0 0 6px; } .bw-split { grid-template-columns: 1fr 1fr; gap: 24px; }
   .bw-point, .bw-line, .bw-figure { break-inside: avoid; } .bw-point { padding: 7px 0; } .bw-ticks button { min-height: 24px; padding: 3px 8px; font-size: 9pt; background: #fff !important; color: #000 !important; } .bw-ticks button[aria-pressed="true"] { border: 2px solid #000 !important; font-weight: 800; }
   .bw-src { display: none; }

@@ -137,8 +137,8 @@ class Inspect(InspectTemplate):
             groups.insert(0, {"title": "What owners of this model year reported", "points": [self._point(p["key"], p["title"], p["detail"]) for p in pts]})
         self.groups_panel.items = groups
         self.nhtsa_text.text = {
-            "ok": "%s complaints and %s on record with NHTSA, the US road-safety regulator, for the %s %s. They say what to look at, not what this car has." % (
-                n.get("complaints"), state.plural(n.get("recalls") or 0, "recall"), n.get("year"), n.get("name")),
+            "ok": "%s and %s on record with NHTSA, the US road-safety regulator, for the %s %s. They say what to look at, not what this car has." % (
+                "An unknown number of complaints" if n.get("complaints") is None else state.plural(n["complaints"], "complaint"), state.plural(n.get("recalls") or 0, "recall"), n.get("year"), n.get("name")),
             "empty": "NHTSA has no recalls or complaints on record for this model year.",
             "down": "NHTSA didn't answer just now, so its points are missing. Open this page again later for them.",
             "none": "No model year is known, so NHTSA's recalls and complaints aren't in the list."}[n["state"]]

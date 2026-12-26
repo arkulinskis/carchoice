@@ -21,6 +21,9 @@ API = "https://api.nhtsa.gov"
 CACHE_DAYS = 7
 TIMEOUT = 10
 MAX_RECALLS = 40
+# NHTSA files complaints about some models only under cab names, while recalls use the plain one (checked 2026-12-26: "F-150" gives 0
+# complaints for 2021, "F-150 SUPER CREW" and "F-150 REGULAR CAB" both give the same 1,074).
+COMPLAINT_NAMES = {"FORD|F150": "F-150 SUPER CREW"}
 
 
 def _norm(s):
@@ -129,6 +132,9 @@ def fetch(make, model, year):
         if getattr(e, "status", 0) not in (400, 404):
             raise  # a server error is not "no complaints" (and must not be cached as that)
         com = {"results": []}
+    other = COMPLAINT_NAMES.get("%s|%s" % (_norm(make), _norm(model)))
+    if other and not com.get("results"):
+        com = _get("/complaints/complaintsByVehicle?make=%s&model=%s&modelYear=%d" % (quote(make), quote(other), year))
     recalls = []
     for r in (rec.get("results") or []):
         recalls.append({"id": str(r.get("NHTSACampaignNumber") or ""), "date": _date(r.get("ReportReceivedDate")),
@@ -147,7 +153,9 @@ def fetch(make, model, year):
                   "crashes": sum(1 for c in results if c.get("crash")),
                   "fires": sum(1 for c in results if c.get("fire")),
                   "injuries": sum(int(c.get("numberOfInjuries") or 0) for c in results),
-                  "top": [[k, n] for k, n in comps.most_common(6)]}
+                  "top": [[k, n] for k, n in comps.most_common(6)],
+                  # recalls but no complaints, and NHTSA's complaint list doesn't know the name: that is "we can't tell", never "none"
+                  "unknown": not results and bool(recalls) and not matched}
     found = bool(matched) or bool(recalls) or bool(results)  # NHTSA knows the model under our name
     return {"model": name, "matched": found, "recall_count": len(recalls), "recalls": recalls[:MAX_RECALLS],
             "complaints": complaints,
@@ -169,7 +177,8 @@ def car_safety(car_id, year):
     make, model = str(row["make"] or ""), str(row["model"] or "")
     key = "%s|%s|%d" % (_norm(make), _norm(model), year)
     data = _cached(key)
-    if data is not None:
+    old = data is not None and data["recall_count"] and not data["complaints"]["count"] and "unknown" not in data["complaints"]
+    if data is not None and not old:   # old = saved before the app could tell "none" from "filed under another name"
         return C.ok(year=year, cached=True, **data)
     if C.rate_limited("car_safety", 40, 3600):
         return C.fail("That's a lot of look-ups in one hour. Try again a little later.")

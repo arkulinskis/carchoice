@@ -87,7 +87,7 @@ def _points(car, year):
     if not r.get("ok"):
         return {"state": "down", "points": []}
     return {"state": "ok" if (r["recall_count"] or r["complaints"]["count"]) else "empty", "points": checklist.points_from(r),
-            "complaints": r["complaints"]["count"], "recalls": r["recall_count"], "url": r["url"], "name": r["model"], "year": r["year"]}
+            "complaints": None if r["complaints"].get("unknown") else r["complaints"]["count"], "recalls": r["recall_count"], "url": r["url"], "name": r["model"], "year": r["year"]}
 
 
 @anvil.server.callable

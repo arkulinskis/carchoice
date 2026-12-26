@@ -124,8 +124,12 @@ def model_page(o, slug, year):
         b.append("<p>NHTSA, the US road-safety regulator, didn't answer just now. <a href=\"https://www.nhtsa.gov/recalls\">Look the car up on nhtsa.gov</a>.</p>")
     else:
         c = d["complaints"]
-        b.append("<p>For the %s, <a href=\"%s\">NHTSA's public record</a> has %d recall%s and %s complaint%s filed by owners in the US. Popular cars collect more complaints simply because there are more of them.</p>"
-                 % (e(full), e(d["url"]), d["recall_count"], "" if d["recall_count"] == 1 else "s", format(c["count"], ","), "" if c["count"] == 1 else "s"))
+        if c.get("unknown"):
+            b.append("<p>For the %s, <a href=\"%s\">NHTSA's public record</a> has %d recall%s. It files this model's complaints under other names, so we can't count them: look there.</p>"
+                     % (e(full), e(d["url"]), d["recall_count"], "" if d["recall_count"] == 1 else "s"))
+        else:
+            b.append("<p>For the %s, <a href=\"%s\">NHTSA's public record</a> has %d recall%s and %s complaint%s filed by owners in the US. Popular cars collect more complaints simply because there are more of them.</p>"
+                     % (e(full), e(d["url"]), d["recall_count"], "" if d["recall_count"] == 1 else "s", format(c["count"], ","), "" if c["count"] == 1 else "s"))
         if c["top"]:
             b.append("<div class=\"tbl\"><table><thead><tr><th scope=\"col\">What owners reported</th><th scope=\"col\">Complaints that mention it</th></tr></thead><tbody>%s</tbody></table></div>"
                      % "".join("<tr><th scope=\"row\">%s</th><td>%d</td></tr>" % (e(str(k)), n) for k, n in c["top"]))
